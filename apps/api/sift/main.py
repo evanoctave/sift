@@ -12,6 +12,7 @@ from sift.api import detail, search, settings, watchlists
 from sift.config import get_settings
 from sift.db.session import migrate, new_session
 from sift.pipeline.images import MOCK_IMAGE_DIR, MOCK_PREFIX
+from sift.scheduler import start as start_scheduler
 from sift.seed import seed_db
 
 structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.INFO))
@@ -25,8 +26,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if st.adapter_mode == "mock":
         with new_session() as s:
             await seed_db(s)
-    log.info("sift_started", adapter_mode=st.adapter_mode, llm=st.llm_provider)
+    scheduler = start_scheduler() if st.scheduler_enabled else None
+    log.info("sift_started", adapter_mode=st.adapter_mode, llm=st.llm_provider, scheduler=bool(scheduler))
     yield
+    if scheduler:
+        scheduler.shutdown(wait=False)
     await pool.close()
 
 

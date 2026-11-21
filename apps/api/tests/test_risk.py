@@ -142,7 +142,7 @@ def test_copied_text_needs_a_different_seller(s):
     s.commit()
     assert "text_copied_other_seller" not in ids(s, first)
     assert "text_copied_other_seller" not in ids(s, mk(s, desc=text, seller="a"))  # same seller reusing own text
-    copy = mk(s, desc=text, seller="b", platform="facebook")
+    copy = mk(s, desc=text, seller="b", platform="facebook", price=430)
     report = assess(s, copy, Q, MARKET)
     sig = next(x for x in report.signals if x.id == "text_copied_other_seller")
     assert "100%" in sig.evidence and "offerup" in sig.evidence
@@ -181,13 +181,34 @@ def test_same_photo_under_a_different_seller(s):
     assert "image_reused_other_seller" not in ids(s, original)
     assert "image_reused_other_seller" not in ids(s, mk(s, seller="owner", platform="ebay", hashes=h))  # own photos
     near = ["00ff00ff00ff00fe", "ff00ff00ff00ff01", "0f0f0f0f0f0f0f0e"]  # 1 bit off each: a re-encode
-    thief = mk(s, seller="thief", hashes=near)
+    thief = mk(s, seller="thief", hashes=near, price=420)  # far cheaper than the original: not a cross-post
     sig = next(x for x in assess(s, thief, Q, MARKET).signals if x.id == "image_reused_other_seller")
     assert "ASUS RTX 3090 Strix" in sig.evidence and "ebay" in sig.evidence and sig.severity == "high"
     # the victim is told, but not penalised
     victim = assess(s, original, Q, MARKET)
     told = next(x for x in victim.signals if x.id == "image_copied_by_newer")
     assert told.weight == 0 and "image_reused_other_seller" not in {x.id for x in victim.signals}
+
+
+def test_cross_posting_is_not_treated_as_theft(s):
+    """One seller, two platforms: accounts cannot be linked, so similar price + not a new account decides."""
+    h = ["0123456789abcdef", "fedcba9876543210", "00ff11ee22dd33cc"]
+    text = "Selling my card, bought at launch and used in a small build. Runs cool and quiet, with box. " * 2
+    first = mk(s, seller="maria-fb", platform="facebook", hashes=h, desc=text, price=655)
+    first.posted_at = utcnow() - timedelta(hours=5)
+    s.add(first)
+    s.commit()
+    second = mk(s, seller="maria-ou", platform="offerup", hashes=h, desc=text, price=650)
+    got = ids(s, second)
+    assert {"image_cross_posted", "text_cross_posted"} <= got
+    assert not got & {"image_reused_other_seller", "text_copied_other_seller"}
+    # the same photos from a brand-new account, or at a very different price, are still flagged
+    newbie = mk(s, seller="fresh-ou", platform="offerup", hashes=h, price=650, joined=days_ago(2))
+    assert "image_reused_other_seller" in ids(s, newbie)
+    cheap = mk(s, seller="cheap-ou", platform="offerup", hashes=h, price=380)
+    assert "image_reused_other_seller" in ids(s, cheap)
+    same_site = mk(s, seller="other-fb", platform="facebook", hashes=h, price=650)
+    assert "image_reused_other_seller" in ids(s, same_site)
 
 
 def test_photo_count_and_screenshot(s):

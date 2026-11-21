@@ -81,7 +81,10 @@ def copied_text(ctx: Ctx) -> None:
         other = ctx.s.get(Listing, best[1].listing_id)
         where = f"“{other.title}” on {other.platform}" if other else best[1].listing_id
         mine_at = ctx.listing.posted_at or ctx.listing.first_seen
-        if other is not None and (other.posted_at or other.first_seen) > mine_at:
+        if other is not None and ctx.likely_cross_post(other):
+            ctx.add("text_cross_posted", "Same description on another platform",
+                    f"{best[0]:.0%} identical to {where} at a similar price; probably the same seller cross-posting")
+        elif other is not None and (other.posted_at or other.first_seen) > mine_at:
             # this one was up first: tell the buyer, but do not penalise the probable original
             ctx.add("text_copied_by_newer", "This description was reused by a newer listing",
                     f"{best[0]:.0%} identical to {where}, posted later by a different account")

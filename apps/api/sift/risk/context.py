@@ -75,6 +75,18 @@ class Ctx:
         joined: date | None = self.seller.joined if self.seller else None
         return (utcnow().date() - joined).days if joined else None
 
+    def likely_cross_post(self, other: Listing) -> bool:
+        """Same item on another platform at about the same price from an account that is not brand new:
+        most likely one person listing in two places. Accounts on different platforms can never be
+        compared (and Sift does not try), so this is judged on the listings alone."""
+        mine = self.listing
+        if other.platform == mine.platform or other.removed_at is not None or not (mine.price and other.price):
+            return False
+        age = self.account_age_days
+        if age is not None and age < self.t("new_account_days"):
+            return False
+        return abs(mine.price - other.price) / max(mine.price, other.price) <= self.t("cross_post_price_gap")
+
     def t(self, name: str) -> float:
         return self.w.thresholds[name]
 

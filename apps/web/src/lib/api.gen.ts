@@ -147,6 +147,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/settings/notify-test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Notify Test */
+        post: operations["notify_test_api_settings_notify_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/searches": {
         parameters: {
             query?: never;
@@ -198,6 +215,26 @@ export interface paths {
         head?: never;
         /** Update Watchlist */
         patch: operations["update_watchlist_api_watchlists__watchlist_id__patch"];
+        trace?: never;
+    };
+    "/api/watchlists/{watchlist_id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run Now
+         * @description Runs the watchlist immediately (the same code path the scheduler uses).
+         */
+        post: operations["run_now_api_watchlists__watchlist_id__run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/health": {
@@ -358,6 +395,16 @@ export interface components {
             notes: string[];
             /** Hidden Reason */
             hidden_reason: string | null;
+        };
+        /** NotifyResult */
+        NotifyResult: {
+            /** Detail */
+            detail: string;
+        };
+        /** NotifyTest */
+        NotifyTest: {
+            /** Channel */
+            channel: string;
         };
         /** ParsedEvent */
         ParsedEvent: {
@@ -1011,6 +1058,39 @@ export interface operations {
             };
         };
     };
+    notify_test_api_settings_notify_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotifyTest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotifyResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     recent_searches_api_searches_get: {
         parameters: {
             query?: never;
@@ -1127,6 +1207,37 @@ export interface operations {
                 "application/json": components["schemas"]["WatchlistPatch"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_now_api_watchlists__watchlist_id__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                watchlist_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

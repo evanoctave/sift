@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     facebook_rate_per_s: float = 0.25  # <= 1 req / 4s
 
     scheduler_enabled: bool = True
+    watchlist_llm: bool = False  # scheduled runs use rules only unless this is on (LLM reviews cost money)
     public_web_url: str = "http://localhost:3000"
     ntfy_url: str | None = None  # full topic URL, e.g. https://ntfy.example.com/sift
     discord_webhook_url: str | None = None

@@ -25,6 +25,7 @@ thresholds:
   relist_drop_ratio: 0.85     # relisted at below this fraction of the old price = a big drop
   rating_jump_factor: 10      # ratings count multiplied by this within 30 days
   velocity_listings: 8        # new listings from one seller within 7 days
+  cross_post_price_gap: 0.25  # same item on two platforms within this price gap = probably cross-posted
 
 signals:
   # ---- price
@@ -49,11 +50,13 @@ signals:
   script_urgency:              {family: text, severity: low, weight: 6}
   text_copied_other_seller:    {family: text, severity: high, weight: 24}
   text_copied_by_newer:        {family: text, severity: info, weight: 0}
+  text_cross_posted:           {family: text, severity: info, weight: 0}
   text_vague:                  {family: text, severity: low, weight: 6}
   llm_inconsistency:           {family: text, severity: med, weight: 10}
   # ---- images
   image_reused_other_seller:   {family: images, severity: high, weight: 26}
   image_copied_by_newer:       {family: images, severity: info, weight: 0}
+  image_cross_posted:          {family: images, severity: info, weight: 0}
   image_stock:                 {family: images, severity: med, weight: 12}
   image_none:                  {family: images, severity: med, weight: 12}
   image_few:                   {family: images, severity: low, weight: 5}

@@ -357,6 +357,47 @@
     }
    }
   },
+  "/api/settings/notify-test": {
+   "post": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Notify Test",
+    "operationId": "notify_test_api_settings_notify_test_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NotifyTest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NotifyResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/searches": {
    "get": {
     "tags": [
@@ -517,6 +558,49 @@
     "responses": {
      "204": {
       "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/watchlists/{watchlist_id}/run": {
+   "post": {
+    "tags": [
+     "watchlists"
+    ],
+    "summary": "Run Now",
+    "description": "Runs the watchlist immediately (the same code path the scheduler uses).",
+    "operationId": "run_now_api_watchlists__watchlist_id__run_post",
+    "parameters": [
+     {
+      "name": "watchlist_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Watchlist Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WatchlistOut"
+        }
+       }
+      }
      },
      "422": {
       "description": "Validation Error",
@@ -1014,6 +1098,32 @@
      "hidden_reason"
     ],
     "title": "MatchResult"
+   },
+   "NotifyResult": {
+    "properties": {
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "detail"
+    ],
+    "title": "NotifyResult"
+   },
+   "NotifyTest": {
+    "properties": {
+     "channel": {
+      "type": "string",
+      "title": "Channel"
+     }
+    },
+    "type": "object",
+    "required": [
+     "channel"
+    ],
+    "title": "NotifyTest"
    },
    "ParsedEvent": {
     "properties": {

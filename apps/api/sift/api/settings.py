@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlmodel import Session, col, select
 
+from sift import notify
 from sift.adapters import get_adapters
 from sift.adapters.base import AdapterHealth
 from sift.config import get_settings
@@ -64,9 +65,7 @@ class RecentSearch(Out):
 
 
 def configured_channels() -> list[str]:
-    st = get_settings()
-    return [name for name, on in (("ntfy", st.ntfy_url), ("discord", st.discord_webhook_url),
-                                  ("email", st.smtp_host and st.smtp_to)) if on]
+    return list(notify.configured())
 
 
 @router.get("/adapters/health", response_model=list[AdapterHealth])
@@ -121,6 +120,24 @@ def write_weights(update: WeightsUpdate) -> WeightsOut:
             raise HTTPException(500, f"could not find “{signal_id}” in weights.yaml")
     WEIGHTS_PATH.write_text(text, encoding="utf-8", newline="\n")
     return _weights_out()
+
+
+class NotifyTest(BaseModel):
+    channel: str
+
+
+class NotifyResult(Out):
+    detail: str
+
+
+@router.post("/settings/notify-test", response_model=NotifyResult)
+async def notify_test(body: NotifyTest) -> NotifyResult:
+    note = notify.Notification(title="Sift test notification", url=get_settings().public_web_url,
+                               body="If you can read this, watchlist alerts will reach you on this channel.")
+    error = (await notify.send_all([body.channel], note))[body.channel]
+    if error:
+        raise HTTPException(502, f"{body.channel}: {error}")
+    return NotifyResult(detail=f"Test sent through {body.channel}.")
 
 
 @router.get("/searches", response_model=list[RecentSearch])

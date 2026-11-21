@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from sqlmodel import Session, col, select
 
 from sift.db.models import Watchlist, WatchlistSeen
-from sift.db.session import get_session
+from sift.db.session import get_session, new_session
 from sift.query.schema import StructuredQuery
 from sift.risk.models import Out
 
@@ -82,6 +82,19 @@ def update_watchlist(watchlist_id: int, body: WatchlistPatch, s: Session = Depen
     s.add(w)
     s.commit()
     return out(s, w)
+
+
+@router.post("/{watchlist_id}/run", response_model=WatchlistOut)
+async def run_now(watchlist_id: int) -> WatchlistOut:
+    """Runs the watchlist immediately (the same code path the scheduler uses)."""
+    from sift.scheduler import run_watchlist
+
+    try:
+        await run_watchlist(watchlist_id)
+    except LookupError as e:
+        raise HTTPException(404, "watchlist not found") from e
+    with new_session() as s:
+        return out(s, _get(s, watchlist_id))
 
 
 @router.delete("/{watchlist_id}", status_code=204)

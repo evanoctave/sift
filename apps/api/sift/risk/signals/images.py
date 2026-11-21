@@ -64,14 +64,20 @@ def image_signals(ctx: Ctx) -> None:
     # later one is penalised, otherwise every victim of photo theft would be flagged alongside the thief.
     mine_at = _posted(ctx.listing)
     reused = reused_images(ctx)
-    earlier = [(n, other) for n, _, other in reused if _posted(other) < mine_at]
+    crossed = [(n, other) for n, _, other in reused if ctx.likely_cross_post(other)]
+    earlier = [(n, other) for n, _, other in reused if _posted(other) < mine_at and not ctx.likely_cross_post(other)]
+    if crossed:
+        n, other = crossed[0]
+        ctx.add("image_cross_posted", "Also listed on another platform",
+                f"photo {n} matches “{other.title}” on {other.platform} at a similar price "
+                f"(${other.price:,.0f}); probably the same seller listing in two places")
     if earlier:
         n, other = earlier[0]
         more = f" (+{len(earlier) - 1} more listings)" if len(earlier) > 1 else ""
         ctx.add("image_reused_other_seller", "Same photo used by a different seller",
                 f"photo {n} was already in “{other.title}” on {other.platform}, "
                 f"posted earlier by another account{more}")
-    elif reused:
+    elif reused and not crossed:
         n, _, other = reused[0]
         ctx.add("image_copied_by_newer", "This listing's photo was reused by a newer listing",
                 f"photo {n} appears again in “{other.title}” on {other.platform}, posted later by another account")

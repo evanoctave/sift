@@ -15,6 +15,7 @@ from sift.api.schemas import DoneEvent, MarketOut, PlatformEvent, ScoredListing,
 from sift.config import get_settings
 from sift.db.models import Listing, Search, SearchResult
 from sift.db.session import new_session
+from sift.history.dedupe import mark_removed
 from sift.llm.provider import get_llm
 from sift.pipeline.enrich import enrich
 from sift.pipeline.normalize import upsert_listing
@@ -93,6 +94,8 @@ class _Run:
                     await self.out.put(("listing", listing_out(s, listing)))
                 if len(ids) >= MAX_PER_PLATFORM:
                     break
+            with new_session() as s:  # things an identical earlier search saw here that are gone now
+                mark_removed(s, name, self.q, set(ids), complete=len(ids) < MAX_PER_PLATFORM)
             await self.load_market()
             # Pass 2: the slow part (detail + seller pages are rate limited), one listing at a time.
             for lid in ids:
