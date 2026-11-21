@@ -14,8 +14,11 @@ from sift.risk.validators import detect
 
 UNITS_RE = re.compile(r"\b(\d{1,3})\s*(?:units?|available|in\s+stock|pcs|pieces|of\s+these)\b", re.I)
 STATE_RE = re.compile(r",\s*([A-Z]{2})\b")
-TRUST_BADGES = {"top rated seller": "eBay Top Rated Seller", "truyou": "OfferUp TruYou verified",
-                "highly rated": "Highly rated on Marketplace", "ebay refurbished": "eBay Refurbished programme"}
+TRUST_BADGES = {
+    "top rated seller": "eBay Top Rated Seller", "top rated plus": "eBay Top Rated Plus listing",
+    "truyou": "OfferUp TruYou verified", "highly rated": "Highly rated on Marketplace",
+    "ebay refurbished": "eBay Refurbished programme",
+}
 
 
 def seller_signals(ctx: Ctx) -> None:

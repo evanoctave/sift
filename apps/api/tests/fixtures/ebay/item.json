@@ -1,0 +1,65 @@
+{
+ "_note": "Synthetic fixture built to the field names in the published eBay Browse API OpenAPI spec (ItemSummary / Item). Replace with a captured response once API keys are available.",
+ "itemId": "v1|256000000001|0",
+ "legacyItemId": "256000000001",
+ "title": "NVIDIA GeForce RTX 3090 Founders Edition 24GB GDDR6X",
+ "price": {
+  "value": "749.00",
+  "currency": "USD"
+ },
+ "image": {
+  "imageUrl": "https://i.ebayimg.com/images/g/256000000001/s-l225.jpg"
+ },
+ "additionalImages": [
+  {
+   "imageUrl": "https://i.ebayimg.com/images/g/256000000001b/s-l225.jpg"
+  }
+ ],
+ "condition": "Used",
+ "conditionId": "3000",
+ "itemWebUrl": "https://www.ebay.com/itm/256000000001",
+ "itemLocation": {
+  "postalCode": "926**",
+  "country": "US",
+  "city": "Irvine",
+  "stateOrProvince": "California"
+ },
+ "seller": {
+  "username": "techvault_oc",
+  "feedbackPercentage": "99.6",
+  "feedbackScore": 12840,
+  "sellerAccountType": "BUSINESS"
+ },
+ "buyingOptions": [
+  "FIXED_PRICE"
+ ],
+ "itemCreationDate": "2026-11-18T19:04:11.000Z",
+ "shippingOptions": [
+  {
+   "shippingCostType": "FIXED",
+   "shippingCost": {
+    "value": "0.00",
+    "currency": "USD"
+   }
+  }
+ ],
+ "topRatedBuyingExperience": true,
+ "leafCategoryIds": [
+  "27386"
+ ],
+ "shortDescription": "RTX 3090 FE, tested.",
+ "description": "<div><style>p{color:red}</style><p>Selling my <b>RTX 3090</b> Founders Edition.</p><p>Never mined on &amp; adult owned.<br>Zelle accepted.</p><script>alert(1)</script></div>",
+ "localizedAspects": [
+  {
+   "type": "STRING",
+   "name": "Memory Size",
+   "value": "24 GB"
+  },
+  {
+   "type": "STRING",
+   "name": "Chipset Manufacturer",
+   "value": "NVIDIA"
+  }
+ ],
+ "categoryPath": "Computers/Tablets & Networking|Computer Components & Parts|Graphics/Video Cards"
+}

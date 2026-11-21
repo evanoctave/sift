@@ -150,6 +150,7 @@ async def search_events(q: StructuredQuery, search_id: str | None = None,
         while (event := await run.out.get()) is not None:
             yield event
         await run.load_market()
+        await market_mod.drain_background()
         for scored in run.final_pass():
             yield ("listing_scored", scored)
         done = DoneEvent(total=len(run.results), market=run.market,

@@ -1,0 +1,208 @@
+{
+ "_note": "Synthetic fixture built to the field names in the published eBay Browse API OpenAPI spec (ItemSummary / Item). Replace with a captured response once API keys are available.",
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=rtx+3090&limit=50&offset=0",
+ "total": 4,
+ "limit": 50,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|256000000001|0",
+   "legacyItemId": "256000000001",
+   "title": "NVIDIA GeForce RTX 3090 Founders Edition 24GB GDDR6X",
+   "price": {
+    "value": "749.00",
+    "currency": "USD"
+   },
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/256000000001/s-l225.jpg"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/256000000001b/s-l225.jpg"
+    }
+   ],
+   "condition": "Used",
+   "conditionId": "3000",
+   "itemWebUrl": "https://www.ebay.com/itm/256000000001",
+   "itemLocation": {
+    "postalCode": "926**",
+    "country": "US",
+    "city": "Irvine",
+    "stateOrProvince": "California"
+   },
+   "seller": {
+    "username": "techvault_oc",
+    "feedbackPercentage": "99.6",
+    "feedbackScore": 12840
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemCreationDate": "2026-11-18T19:04:11.000Z",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     }
+    }
+   ],
+   "topRatedBuyingExperience": true,
+   "leafCategoryIds": [
+    "27386"
+   ]
+  },
+  {
+   "itemId": "v1|256000000002|0",
+   "legacyItemId": "256000000002",
+   "title": "EVGA GeForce RTX 3090 FTW3 Ultra 24GB",
+   "price": {
+    "value": "780.00",
+    "currency": "USD"
+   },
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/256000000002/s-l225.jpg"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/256000000002b/s-l225.jpg"
+    }
+   ],
+   "condition": "Used",
+   "conditionId": "3000",
+   "itemWebUrl": "https://www.ebay.com/itm/256000000002",
+   "itemLocation": {
+    "postalCode": "926**",
+    "country": "US",
+    "city": "Anaheim",
+    "stateOrProvince": "California"
+   },
+   "seller": {
+    "username": "socal_pc_parts",
+    "feedbackPercentage": "99.1",
+    "feedbackScore": 842
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemCreationDate": "2026-11-18T19:04:11.000Z",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     }
+    }
+   ],
+   "topRatedBuyingExperience": false,
+   "leafCategoryIds": [
+    "27386"
+   ]
+  },
+  {
+   "itemId": "v1|256000000003|0",
+   "legacyItemId": "256000000003",
+   "title": "Dell RTX 3090 24GB - Certified Refurbished",
+   "price": {
+    "value": "699.00",
+    "currency": "USD"
+   },
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/256000000003/s-l225.jpg"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/256000000003b/s-l225.jpg"
+    }
+   ],
+   "condition": "Certified - Refurbished",
+   "conditionId": "2000",
+   "itemWebUrl": "https://www.ebay.com/itm/256000000003",
+   "itemLocation": {
+    "postalCode": "926**",
+    "country": "US",
+    "city": "Ontario",
+    "stateOrProvince": "California"
+   },
+   "seller": {
+    "username": "certified_refurb_direct",
+    "feedbackPercentage": "98.9",
+    "feedbackScore": 45210
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemCreationDate": "2026-11-18T19:04:11.000Z",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     }
+    }
+   ],
+   "topRatedBuyingExperience": true,
+   "leafCategoryIds": [
+    "27386"
+   ],
+   "qualifiedPrograms": [
+    "EBAY_REFURBISHED"
+   ]
+  },
+  {
+   "itemId": "v1|256000000004|0",
+   "legacyItemId": "256000000004",
+   "title": "RTX 3090 for parts not working",
+   "price": {
+    "value": "240.00",
+    "currency": "USD"
+   },
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/256000000004/s-l225.jpg"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/256000000004b/s-l225.jpg"
+    }
+   ],
+   "condition": "For parts or not working",
+   "conditionId": "7000",
+   "itemWebUrl": "https://www.ebay.com/itm/256000000004",
+   "itemLocation": {
+    "postalCode": "926**",
+    "country": "US",
+    "city": "Riverside",
+    "stateOrProvince": "California"
+   },
+   "seller": {
+    "username": "quicksale_hub",
+    "feedbackPercentage": "88.5",
+    "feedbackScore": 23
+   },
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemCreationDate": "2026-11-18T19:04:11.000Z",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "USD"
+     }
+    }
+   ],
+   "topRatedBuyingExperience": false,
+   "leafCategoryIds": [
+    "27386"
+   ],
+   "distanceFromPickupLocation": {
+    "value": "38.2",
+    "unitOfMeasure": "mi"
+   }
+  }
+ ]
+}

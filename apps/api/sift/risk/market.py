@@ -1,5 +1,6 @@
 """Market price reference for an item: median and IQR from eBay listings, cached, overridable."""
 
+import asyncio
 import statistics
 from datetime import timedelta
 from typing import Any
@@ -13,6 +14,7 @@ from sift.adapters.mock import MockAdapter
 from sift.api.schemas import MarketOut
 from sift.config import PKG_DIR, get_settings
 from sift.db.models import MarketPrice, utcnow
+from sift.db.session import new_session
 from sift.pipeline.enrich import hash_images
 from sift.pipeline.normalize import upsert_listing
 from sift.query.schema import StructuredQuery
@@ -22,6 +24,25 @@ log = structlog.get_logger()
 OVERRIDES_PATH = PKG_DIR / "risk" / "market_overrides.yaml"
 MIN_SAMPLE = 4
 MAX_SAMPLE = 100
+
+
+_background: set[asyncio.Task[None]] = set()
+
+
+async def _hash_later(listing_ids: list[str]) -> None:
+    """Photo hashes for the price sample only serve stolen-photo detection; scoring must not wait on them."""
+    try:
+        with new_session() as s:
+            for lid in listing_ids:
+                await hash_images(s, lid)
+    except Exception as e:
+        log.warning("market_image_hashing_failed", error=str(e))
+
+
+async def drain_background() -> None:
+    """Wait for pending photo hashing (end of a search, and in tests)."""
+    if _background:
+        await asyncio.gather(*list(_background), return_exceptions=True)
 
 
 def compute_stats(prices: list[float]) -> tuple[float, float, float, list[float]] | None:
@@ -100,8 +121,8 @@ async def get_market(s: Session, q: StructuredQuery, refresh: bool = False) -> M
                 prices.append(raw.price)
             if len(seen) >= MAX_SAMPLE:
                 break
-        for lid in seen:
-            await hash_images(s, lid)
+        _background.add(task := asyncio.create_task(_hash_later(seen)))
+        task.add_done_callback(_background.discard)
     except Exception as e:  # no eBay access: the orchestrator falls back to the search's own results
         log.warning("market_unavailable", item=item, error=str(e))
         return _out(cached) if cached else None

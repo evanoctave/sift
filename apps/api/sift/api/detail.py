@@ -144,5 +144,6 @@ async def get_market(item: str, refresh: bool = False, s: Session = Depends(get_
     """Median, p25, p75, sample size and source for an item ("rtx 3090" or a canonical name)."""
     market = await market_mod.get_market(s, regex_parser.parse(item), refresh=refresh)
     if market is None:
-        raise HTTPException(404, f"no market data for “{item}” (need at least {market_mod.MIN_SAMPLE} comparable listings)")
+        raise HTTPException(
+            404, f"no market data for “{item}” (need at least {market_mod.MIN_SAMPLE} comparable listings)")
     return market
