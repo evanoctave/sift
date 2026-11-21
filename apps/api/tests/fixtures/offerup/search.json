@@ -1,0 +1,334 @@
+{
+ "searchFeedResponse": {
+  "looseTiles": [
+   {
+    "__typename": "ModularFeedTileGoogleDisplayAd",
+    "tileId": "c8f4c6a9-7229-5a7b-a770-279dc9e1ae65",
+    "tileType": "AD_3P_GOOGLE_DISPLAY"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "ea7f4ae6-fb63-508d-978c-613d2129456c",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "4ad5df7d-18cc-5910-8f08-446640bea205",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/1.jpg",
+      "width": 271
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Glendale, CA",
+     "approximateLocation": null,
+     "price": "1800",
+     "title": "ASUS TUF Gaming NVIDIA GeForce RTX 3090 OC Edition Graphics Card- PCIe 4.0, 24GB GDDR6X, HDMI 2.1, DisplayPort 1.4a",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "a3254718-a65d-5f5f-a7b8-0e17636deed6",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "84f8a11d-63df-5d28-9e16-c8ccc3f75e0a",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 333,
+      "url": "https://images.offerup.com/fixture/2.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Bellflower, CA",
+     "approximateLocation": null,
+     "price": "2300",
+     "title": "White ASUS ROG Strix RTX 3090 Gaming PC \u2013 24GB GPU \u2013 1000W PSU - MINI PC",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "893328e4-b09c-5022-8820-f11f1570f610",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "886be270-cabc-5283-8d8a-2db73953c251",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/3.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Irvine, CA",
+     "approximateLocation": null,
+     "price": "1350",
+     "title": "ASUS RTX 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "285f979b-c6fe-5e9c-99c3-256ab8c8809f",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "72f90d6d-c9cd-572e-b52e-e63b6daac524",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 333,
+      "url": "https://images.offerup.com/fixture/4.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Los Angeles, CA",
+     "approximateLocation": null,
+     "price": "1500",
+     "title": "Rtx 3090 founders edition w/waterblock",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "6d3ec613-f726-5034-847b-150a89ad314f",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "460f4865-c0cf-56c9-9925-a64157b16e98",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 249,
+      "url": "https://images.offerup.com/fixture/5.jpg",
+      "width": 249
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "El Monte, CA",
+     "approximateLocation": null,
+     "price": "5300",
+     "title": "Gigabyte Custom GAMING PC rtx 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "8167c700-f523-5449-bb19-179603c4396c",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "1a6c7d98-c03c-512f-b46e-78ae9a8d0602",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/6.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Los Angeles, CA",
+     "approximateLocation": null,
+     "price": "1700",
+     "title": "gaming i9-12900k pc desktop rtx 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "9361d2e8-7d10-5709-b916-519f4827a14b",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "f8280833-1816-54f0-8f06-87ec45f2f0ab",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 249,
+      "url": "https://images.offerup.com/fixture/7.jpg",
+      "width": 249
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "El Monte, CA",
+     "approximateLocation": null,
+     "price": "5200",
+     "title": "Gigabyte Custom Gaming PC * RTX 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "0088b485-1351-5cf0-a9f0-60be1bdbf809",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "b9418a34-7fc2-52eb-9f63-3a1188c175ba",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 249,
+      "url": "https://images.offerup.com/fixture/8.jpg",
+      "width": 249
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "El Monte, CA",
+     "approximateLocation": null,
+     "price": "5200",
+     "title": "Gigabyte Custom Gaming PC ***rtx 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "9f369fd8-6f3d-5df6-9d9d-479b440737e8",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "0d0176d8-2090-572b-8de9-8eea6f2f6c5d",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/9.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Windsor Hills, CA",
+     "approximateLocation": null,
+     "price": "1350",
+     "title": "ZOTAC 3090 24GB GRAPHICS CARD",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "28d7ebce-d508-5812-b27b-e46c79284784",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "3fc3991d-8d1b-58e7-9212-8f9f59651f49",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/10.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Glendora, CA",
+     "approximateLocation": null,
+     "price": "1500",
+     "title": "ASUS STRIX RTX 3090 Strix OC NVIDIA GPU",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "84a0733b-36b2-5ef0-b6c4-01d1c19c9ae9",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "8f828455-c27d-5181-a7c0-deee39962a12",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/11.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Santa Ana, CA",
+     "approximateLocation": null,
+     "price": "2600",
+     "title": "Evga 3090 GeForce Rtx Xc3 Ultra ",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileListing",
+    "tileId": "e42eaa57-929f-5ce9-a68d-d83623d79ea2",
+    "listing": {
+     "__typename": "ModularFeedListing",
+     "listingId": "eebddcbb-96e0-5b0f-b1a1-cbc7f8f24051",
+     "conditionText": null,
+     "flags": [
+      "LOCAL_PICKUP"
+     ],
+     "image": {
+      "__typename": "ModularFeedImage",
+      "height": 250,
+      "url": "https://images.offerup.com/fixture/12.jpg",
+      "width": 250
+     },
+     "video": null,
+     "isFirmPrice": null,
+     "locationName": "Corona, CA",
+     "approximateLocation": null,
+     "price": "980",
+     "title": "Geforce RTX 3090",
+     "vehicleMiles": null
+    },
+    "tileType": "LISTING"
+   },
+   {
+    "__typename": "ModularFeedTileSellerAd",
+    "tileId": "60dd9a1d-d44a-533c-9f12-02022eb9bdf8",
+    "tileType": "AD_1P"
+   }
+  ],
+  "query": "rtx 3090"
+ },
+ "searchFeedParams": {
+  "q": "rtx 3090",
+  "platform": "web",
+  "limit": "50"
+ }
+}

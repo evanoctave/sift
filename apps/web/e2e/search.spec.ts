@@ -17,8 +17,8 @@ test("search, stream, open a listing, save a watchlist", async ({ page, isMobile
   // results stream in from all three platforms and the search finishes
   const progress = page.getByRole("list", { name: "Platform progress" });
   for (const name of ["eBay", "OfferUp", "Facebook"]) await expect(progress.getByText(name, { exact: true })).toBeVisible();
-  await expect(page.getByText(/26 listings/)).toBeVisible({ timeout: 45_000 });
-  await expect(page.getByText("2 hidden by your filters")).toBeVisible();
+  await expect(page.getByText(/25 listings/)).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText("3 hidden by your filters")).toBeVisible();
 
   // every card ends up with a score, and the gift-card scam is capped
   await expect(page.getByRole("img", { name: "Trust score pending" })).toHaveCount(0);

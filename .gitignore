@@ -20,3 +20,5 @@ next-env.d.ts
 *.db-shm
 e2e.db*
 dev-preview.db*
+apps/api/tests/fixtures/*/raw/
+live-test.db*

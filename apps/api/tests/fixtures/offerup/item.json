@@ -1,0 +1,494 @@
+{
+ "initialApolloState": {
+  "User:10000001": {
+   "__typename": "User",
+   "id": 10000001,
+   "profile": {
+    "__typename": "UserProfile",
+    "avatars": null,
+    "avatarBadges": {
+     "__typename": "UserBadges",
+     "primaryBadge": "TRUYOU",
+     "secondaryBadge": null
+    },
+    "c2cPhoneNumber": null,
+    "clickToCallEnabled": false,
+    "dateJoined": "2018-12-29T03:10:45Z",
+    "isAutosDealer": false,
+    "isBusinessAccount": false,
+    "isPremium": false,
+    "isSubPrimeDealer": false,
+    "isTruyouVerified": true,
+    "name": "Sample S.",
+    "notActive": false,
+    "lastActive": null,
+    "openingHours": null,
+    "phoneNumber": null,
+    "profileFeatures": {
+     "__typename": "ProfileFeatures",
+     "canClickToCall": false
+    },
+    "publicLocation": null,
+    "publicLocationName": "Glendale, CA",
+    "itemsPurchased": "0",
+    "itemsSold": "6",
+    "responseTime": "",
+    "ratingSummary": {
+     "__typename": "RatingSummary",
+     "average": 5,
+     "count": 2
+    },
+    "reviews": null,
+    "websiteLink": null
+   }
+  },
+  "ROOT_QUERY": {
+   "listing({\"listingId\":\"4ad5df7d-18cc-5910-8f08-446640bea205\"})": {
+    "__typename": "Listing",
+    "id": "2000000001",
+    "availabilityConfirmedAt": null,
+    "badges": [],
+    "condition": 40,
+    "description": "The box is also available.\nUnit is clean, fans are cleared and working properly. Selling because I upgraded. Local pickup only, cash.",
+    "descriptionHast": null,
+    "distance": {
+     "__typename": "ListingDistance",
+     "unit": "MILE",
+     "value": 24.69
+    },
+    "extractedAttributes": null,
+    "fulfillmentDetails": {
+     "__typename": "FullfilmentDetails",
+     "buyItNowEnabled": false,
+     "canShipToBuyer": false,
+     "estimatedDeliveryDateEnd": null,
+     "estimatedDeliveryDateStart": null,
+     "localPickupEnabled": true,
+     "sellerPaysShipping": false,
+     "shippingEnabled": false,
+     "shippingParcelId": null,
+     "shippingPrice": null,
+     "showAsShipped": false
+    },
+    "externalCheckoutDetails": {
+     "__typename": "ExternalCheckoutDetails",
+     "extMerchantCheckoutUrl": null,
+     "extMerchantMarketplaceType": null,
+     "extMerchantProductId": null,
+     "extMerchantStore": null
+    },
+    "isFirmOnPrice": false,
+    "isIndexable": true,
+    "isLocal": true,
+    "isMerchantItem": false,
+    "lastEdited": null,
+    "listingCategory": {
+     "__ref": "ListingCategory:4ad5df7d-18cc-5910-8f08-446640bea205:1.6.10"
+    },
+    "listingId": "4ad5df7d-18cc-5910-8f08-446640bea205",
+    "locationDetails": {
+     "__typename": "LocationDetails",
+     "distance": null,
+     "latitude": null,
+     "locationName": "Glendale, CA",
+     "longitude": null
+    },
+    "media": [
+     {
+      "__typename": "MediaImage",
+      "uuid": "5e6c7825ff005de9a13ce4ae13d13813",
+      "type": "IMAGE",
+      "width": 894,
+      "height": 822,
+      "detailImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/13.jpg",
+       "width": 894,
+       "height": 822
+      },
+      "squareImage": null,
+      "listImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/14.jpg",
+       "width": 271,
+       "height": 250
+      }
+     },
+     {
+      "__typename": "MediaImage",
+      "uuid": "ab36430e78215eadba131182d0e626f4",
+      "type": "IMAGE",
+      "width": 894,
+      "height": 801,
+      "detailImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/15.jpg",
+       "width": 894,
+       "height": 801
+      },
+      "squareImage": null,
+      "listImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/16.jpg",
+       "width": 279,
+       "height": 250
+      }
+     },
+     {
+      "__typename": "MediaImage",
+      "uuid": "e7749dfd1c545316942b80e54dea8cc5",
+      "type": "IMAGE",
+      "width": 894,
+      "height": 361,
+      "detailImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/17.jpg",
+       "width": 894,
+       "height": 361
+      },
+      "squareImage": null,
+      "listImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/18.jpg",
+       "width": 619,
+       "height": 250
+      }
+     },
+     {
+      "__typename": "MediaImage",
+      "uuid": "2b36223ea8815fca8e72c6448a910b73",
+      "type": "IMAGE",
+      "width": 894,
+      "height": 744,
+      "detailImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/19.jpg",
+       "width": 894,
+       "height": 744
+      },
+      "squareImage": null,
+      "listImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/20.jpg",
+       "width": 300,
+       "height": 249
+      }
+     },
+     {
+      "__typename": "MediaImage",
+      "uuid": "0f7bf5c170ef511fa580d0a5268210e8",
+      "type": "IMAGE",
+      "width": 128,
+      "height": 350,
+      "detailImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/21.jpg",
+       "width": 128,
+       "height": 350
+      },
+      "squareImage": null,
+      "listImage": {
+       "__typename": "Image",
+       "uuid": null,
+       "url": "https://images.offerup.com/fixture/22.jpg",
+       "width": 128,
+       "height": 350
+      }
+     }
+    ],
+    "merchantId": null,
+    "merchantProfile": null,
+    "originalPrice": "1800",
+    "originalTitle": "ASUS TUF Gaming NVIDIA GeForce RTX 3090 OC Edition Graphics Card- PCIe 4.0, 24GB GDDR6X, HDMI 2.1, DisplayPort 1.4a",
+    "owner": {
+     "__ref": "User:10000001"
+    },
+    "ownerId": "10000001",
+    "photos": [
+     {
+      "__typename": "Photo",
+      "uuid": "5e6c7825ff005de9a13ce4ae13d13813",
+      "detail": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/23.jpg",
+       "width": 271
+      },
+      "detailFull": {
+       "__typename": "Image",
+       "url": "https://images.offerup.com/fixture/24.jpg",
+       "width": 894,
+       "height": 822
+      },
+      "detailSquare": null,
+      "list": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/25.jpg",
+       "width": 271
+      },
+      "medium": null,
+      "squareMedium": null
+     },
+     {
+      "__typename": "Photo",
+      "uuid": "ab36430e78215eadba131182d0e626f4",
+      "detail": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/26.jpg",
+       "width": 279
+      },
+      "detailFull": {
+       "__typename": "Image",
+       "url": "https://images.offerup.com/fixture/27.jpg",
+       "width": 894,
+       "height": 801
+      },
+      "detailSquare": null,
+      "list": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/28.jpg",
+       "width": 279
+      },
+      "medium": null,
+      "squareMedium": null
+     },
+     {
+      "__typename": "Photo",
+      "uuid": "e7749dfd1c545316942b80e54dea8cc5",
+      "detail": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/29.jpg",
+       "width": 619
+      },
+      "detailFull": {
+       "__typename": "Image",
+       "url": "https://images.offerup.com/fixture/30.jpg",
+       "width": 894,
+       "height": 361
+      },
+      "detailSquare": null,
+      "list": {
+       "__typename": "Image",
+       "height": 250,
+       "url": "https://images.offerup.com/fixture/31.jpg",
+       "width": 619
+      },
+      "medium": null,
+      "squareMedium": null
+     },
+     {
+      "__typename": "Photo",
+      "uuid": "2b36223ea8815fca8e72c6448a910b73",
+      "detail": {
+       "__typename": "Image",
+       "height": 249,
+       "url": "https://images.offerup.com/fixture/32.jpg",
+       "width": 300
+      },
+      "detailFull": {
+       "__typename": "Image",
+       "url": "https://images.offerup.com/fixture/33.jpg",
+       "width": 894,
+       "height": 744
+      },
+      "detailSquare": null,
+      "list": {
+       "__typename": "Image",
+       "height": 249,
+       "url": "https://images.offerup.com/fixture/34.jpg",
+       "width": 300
+      },
+      "medium": null,
+      "squareMedium": null
+     },
+     {
+      "__typename": "Photo",
+      "uuid": "0f7bf5c170ef511fa580d0a5268210e8",
+      "detail": {
+       "__typename": "Image",
+       "height": 350,
+       "url": "https://images.offerup.com/fixture/35.jpg",
+       "width": 128
+      },
+      "detailFull": {
+       "__typename": "Image",
+       "url": "https://images.offerup.com/fixture/36.jpg",
+       "width": 128,
+       "height": 350
+      },
+      "detailSquare": null,
+      "list": {
+       "__typename": "Image",
+       "height": 350,
+       "url": "https://images.offerup.com/fixture/37.jpg",
+       "width": 128
+      },
+      "medium": null,
+      "squareMedium": null
+     }
+    ],
+    "postDate": "2026-11-18T16:30:56.557Z",
+    "price": "1800",
+    "quantity": 1,
+    "shippingOptions": null,
+    "shippingRate": null,
+    "sku": null,
+    "state": "LISTED",
+    "isRemoved": false,
+    "title": "ASUS TUF Gaming NVIDIA GeForce RTX 3090 OC Edition Graphics Card- PCIe 4.0, 24GB GDDR6X, HDMI 2.1, DisplayPort 1.4a",
+    "vehicleAttributes": {
+     "__typename": "VehicleAttributes",
+     "vehicleBody": null,
+     "vehicleCityMpg": null,
+     "vehicleColor": null,
+     "vehicleDriveTrain": null,
+     "vehicleDriveTrainClean": null,
+     "vehicleEngineCylinders": null,
+     "vehicleEpaCity": null,
+     "vehicleEpaHighway": null,
+     "vehicleExternalHistoryReport": null,
+     "vehicleFuelType": null,
+     "vehicleFundamentals": [],
+     "vehicleHighwayMpg": null,
+     "vehicleId": null,
+     "vehicleMake": null,
+     "vehicleMiles": null,
+     "vehicleModel": null,
+     "vehicleStyleDisplay": null,
+     "vehicleTitleStatus": null,
+     "vehicleTransmission": null,
+     "vehicleTransmissionClean": null,
+     "vehicleTrim": null,
+     "vehicleVin": null,
+     "vehicleYear": null
+    }
+   },
+   "userListings:{\"userId\":\"10000001\"}": {
+    "__typename": "UserListingsResponse",
+    "pageCursor": null,
+    "listings": [
+     {
+      "__typename": "Listing",
+      "id": "2000000001",
+      "listingId": "4ad5df7d-18cc-5910-8f08-446640bea205",
+      "title": "ASUS TUF Gaming NVIDIA GeForce RTX 3090 OC Edition Graphics Card- PCIe 4.0, 24GB GDDR6X, HDMI 2.1, DisplayPort 1.4a",
+      "price": "1800",
+      "state": "LISTED",
+      "locationDetails": {
+       "__typename": "LocationDetails",
+       "locationName": "Glendale, CA"
+      },
+      "photos": [
+       {
+        "__typename": "Photo",
+        "uuid": "5e6c7825ff005de9a13ce4ae13d13813",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/38.jpg",
+         "width": 271,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/39.jpg",
+         "width": 271,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "ab36430e78215eadba131182d0e626f4",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/40.jpg",
+         "width": 279,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/41.jpg",
+         "width": 279,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "e7749dfd1c545316942b80e54dea8cc5",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/42.jpg",
+         "width": 619,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/43.jpg",
+         "width": 619,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "2b36223ea8815fca8e72c6448a910b73",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/44.jpg",
+         "width": 300,
+         "height": 249
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/45.jpg",
+         "width": 300,
+         "height": 249
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "0f7bf5c170ef511fa580d0a5268210e8",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/46.jpg",
+         "width": 128,
+         "height": 350
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/47.jpg",
+         "width": 128,
+         "height": 350
+        }
+       }
+      ],
+      "vehicleAttributes": {
+       "__typename": "VehicleAttributes",
+       "vehicleMiles": null
+      },
+      "owner": {
+       "__typename": "User",
+       "profile": {
+        "__typename": "UserProfile",
+        "isSubPrimeDealer": false,
+        "isAutosDealer": false,
+        "isBusinessAccount": false
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

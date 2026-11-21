@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from sift.adapters.browser import pool
 from sift.api import detail, search, settings, watchlists
 from sift.config import get_settings
 from sift.db.session import migrate, new_session
@@ -26,6 +27,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             await seed_db(s)
     log.info("sift_started", adapter_mode=st.adapter_mode, llm=st.llm_provider)
     yield
+    await pool.close()
 
 
 app = FastAPI(title="Sift", version="0.1.0", lifespan=lifespan)

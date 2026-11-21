@@ -338,6 +338,32 @@ def match(title: str, desc: str = GOOD_TEXT, q: StructuredQuery = Q, **kw):
     return evaluate_match(Listing(id="x:1", platform="x", native_id="1", title=title, description=desc, **kw), q)
 
 
+def test_accessories_and_unrelated_items_are_not_matches():
+    """Cases taken from a real OfferUp results page for "rtx 3090"."""
+    for title in ["Heat killer Water block For DELL RTX 3090/3080", "8K HDMI Cable 10FT for RTX 3090 PS5 Xbox",
+                  "Box Plus Accessories ONLY for NVIDIA EVGA RTX 3090", "Backplate for ASUS RTX 3090 Strix"]:
+        m = match(title)
+        assert m.score <= 15 and "not what you searched for" in m.hidden_reason, title
+    for title in ["Intel NUC 11 Pro", "Nintendo Switch", "mid-tower ATX computer case NZXT H440"]:
+        assert match(title).hidden_reason, title
+    # real cards that merely mention a cooler, a box or "for" must stay
+    for title in ["RTX 3090 AIO A water cooled", "EVGA RTX 3090 FTW3 Ultra Hybrid Graphics Card",
+                  "RTX 3090 Founders with box, local pickup only", "RTX 3090 24GB great for 4K gaming"]:
+        m = match(title)
+        assert m.score == 100 and m.hidden_reason is None, title
+
+
+def test_system_ram_in_the_description_is_not_a_vram_claim(s):
+    pc = mk(s, title="Gaming PC with RTX 3090", desc="Ryzen 9, RTX 3090, 32GB RAM and a 16GB swap file. " + GOOD_TEXT)
+    assert "item_spec_mismatch" not in ids(s, pc)
+
+
+def test_many_units_does_not_count_the_listing_itself(s):
+    one = mk(s, seller="solo", title="Gigabyte RTX 3090 Vision OC 24GB",
+             other_titles=["Gigabyte RTX 3090 Vision OC 24GB", "RTX 3090 Founders Edition 24GB"])
+    assert "seller_many_same_item" not in ids(s, one)  # two cards in total, and one of them is this listing
+
+
 def test_gpu_near_misses_are_penalised():
     assert match("NVIDIA GeForce RTX 3090 Founders Edition 24GB").score == 100
     assert match("RTX 3090 Ti Founders Edition 24GB").score <= 45

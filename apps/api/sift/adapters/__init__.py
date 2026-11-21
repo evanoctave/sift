@@ -3,12 +3,13 @@ from collections.abc import Callable
 from sift.adapters.base import MarketplaceAdapter
 from sift.adapters.ebay import EbayAdapter
 from sift.adapters.mock import MockAdapter
+from sift.adapters.offerup import OfferUpAdapter
 from sift.config import get_settings
 from sift.query.schema import PLATFORMS
 
 # Real adapters register themselves here as they are implemented; they are long-lived singletons
 # so each keeps one rate limiter (and, for browser-based ones, one browser context).
-LIVE: dict[str, Callable[[], MarketplaceAdapter]] = {"ebay": EbayAdapter}
+LIVE: dict[str, Callable[[], MarketplaceAdapter]] = {"ebay": EbayAdapter, "offerup": OfferUpAdapter}
 _instances: dict[str, MarketplaceAdapter] = {}
 
 

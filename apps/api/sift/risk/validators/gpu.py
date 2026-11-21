@@ -71,7 +71,9 @@ def validate(query_text: str, title: str, description: str) -> Verdict:
             v.limit(45, f"this is a {got.key.title()}, not a {want.key.title()}")
     elif want and not got:
         v.limit(70, "model number not stated in the listing")
-    if got and got.vram and got.key in VRAM and got.vram not in VRAM[got.key]:
+    titled = parse(title)  # the description may be talking about system RAM, so only trust the title
+    if titled and titled.vram and titled.key in VRAM and titled.vram not in VRAM[titled.key]:
+        got = titled
         real = "/".join(f"{x}GB" for x in sorted(VRAM[got.key]))
         v.flags.append(("item_spec_mismatch", "VRAM does not match the model",
                         f"an RTX {got.key.title()} has {real}; the listing says {got.vram}GB"))

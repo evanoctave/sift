@@ -46,6 +46,7 @@ select = ["E", "F", "I", "B", "UP", "ASYNC", "S110"]
 "sift/query/regex_parser.py" = ["E501"]
 "sift/api/*.py" = ["B008"]
 "tests/*.py" = ["E501"]
+"scripts/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

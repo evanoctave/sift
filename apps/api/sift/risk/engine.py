@@ -23,6 +23,9 @@ from sift.risk.signals.text import text_signals
 from sift.risk.textutil import exclusion_hit
 from sift.risk.validators import Verdict, detect, validate
 
+NOT_A_MATCH = 20  # below this the listing is something else entirely and is hidden (still counted)
+PRICE_MIN_MATCH = 60  # below this, comparing its price to the item's market price means nothing
+
 
 def _norm(text: str) -> str:
     text = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", text.lower())
@@ -61,7 +64,11 @@ def evaluate_match(listing: Listing, q: StructuredQuery) -> MatchResult:
     v = _verdict(listing, q)
     base = fuzz.token_set_ratio(_norm(q.text), _norm(listing.title)) if q.keywords else 100.0
     score = int(max(0, min(v.cap, base + v.delta)))
-    return MatchResult(score=score, notes=v.notes, hidden_reason=hidden_reason(listing, q))
+    hidden = hidden_reason(listing, q)
+    if hidden is None and score < NOT_A_MATCH:
+        why = v.notes[0] if v.notes else "the title does not mention it"
+        hidden = f"not what you searched for ({score}% match: {why})"
+    return MatchResult(score=score, notes=v.notes, hidden_reason=hidden)
 
 
 def _level(score: int, w: Weights) -> Level:
@@ -91,8 +98,8 @@ def assess(s: Session, listing: Listing, q: StructuredQuery, market: MarketOut |
            review: LlmReview | None = None, w: Weights | None = None) -> RiskReport:
     ctx = Ctx.build(s, listing, q, market, w)
     verdict = _verdict(listing, q)
-    if verdict.cap >= 60:  # the market price is for the item asked for; a 3080 is not a cheap 3090
-        price_signals(ctx)
+    if evaluate_match(listing, q).score >= PRICE_MIN_MATCH:
+        price_signals(ctx)  # the market price is for the item asked for; a 3080 is not a cheap 3090
     text_signals(ctx)
     image_signals(ctx)
     seller_signals(ctx)

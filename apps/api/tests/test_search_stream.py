@@ -86,5 +86,7 @@ async def test_every_planted_scam_is_caught_and_honest_listings_are_not(session)
         assert not [x.id for x in report.signals if x.weight > 0], f"{lid}: {[x.id for x in report.signals]}"
         assert report.trust_score >= 78
     hidden = {lid for lid, p in final.items() if p.match.hidden_reason}
-    assert hidden == {"ebay:e14", "offerup:o5"}  # the two mining cards; "never mined on" listings stay visible
+    # the two mining cards (listings saying "never mined on" stay visible) and the empty box, which is not a 3090
+    assert hidden == {"ebay:e14", "offerup:o5", "ebay:e11"}
+    assert "not what you searched for" in final["ebay:e11"].match.hidden_reason
     assert final["ebay:e8"].match.score <= 45 and final["ebay:e9"].match.score <= 25  # 3090 Ti, 3080

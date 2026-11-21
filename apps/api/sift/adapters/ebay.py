@@ -73,7 +73,8 @@ def parse_item(d: dict[str, Any]) -> RawListing:
         price = d.get("price") or d.get("currentBidPrice") or {}
         loc = d.get("itemLocation") or {}
         place = ", ".join(x for x in (loc.get("city"), loc.get("stateOrProvince")) if x) or loc.get("postalCode")
-        images = [i["imageUrl"] for i in [d.get("image") or {}, *(d.get("additionalImages") or [])] if i.get("imageUrl")]
+        candidates = [d.get("image") or {}, *(d.get("additionalImages") or [])]
+        images = [i["imageUrl"] for i in candidates if i.get("imageUrl")]
         distance = (d.get("distanceFromPickupLocation") or {}).get("value")
         created = d.get("itemCreationDate")
         aspects = "\n".join(f"{a['name']}: {a['value']}" for a in d.get("localizedAspects") or [] if a.get("value"))

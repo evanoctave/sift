@@ -49,10 +49,13 @@ def seller_signals(ctx: Ctx) -> None:
 
     # Many units of the same high-value item: a reseller at best, a scam farm at worst.
     _, mine = detect(listing.title)
-    titles = list(seller.other_titles) + list(ctx.s.exec(
-        select(Listing.title).where(Listing.seller_id == seller.id, Listing.id != listing.id,
-                                    col(Listing.removed_at).is_(None))).all())
-    same = sum(1 for t in titles if mine and detect(t)[1] == mine)
+    shown = list(seller.other_titles)
+    if listing.title in shown:
+        shown.remove(listing.title)  # the platform's list of their listings includes this one
+    ours = ctx.s.exec(select(Listing.title).where(Listing.seller_id == seller.id, Listing.id != listing.id,
+                                                  col(Listing.removed_at).is_(None))).all()
+    # the two sources overlap, so take the larger count rather than the sum
+    same = max(sum(1 for t in titles if mine and detect(t)[1] == mine) for titles in (shown, ours))
     stated = UNITS_RE.search(ctx.text)
     units = max(same + 1, int(stated.group(1)) if stated else 0)
     if ctx.high_value and units >= ctx.t("many_units") and not _established(ctx):

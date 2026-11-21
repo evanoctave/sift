@@ -1,0 +1,219 @@
+{
+ "initialApolloState": {
+  "UserProfile:10000001": {
+   "__typename": "UserProfile",
+   "userId": 10000001,
+   "avatars": null,
+   "name": "Sample S.",
+   "dateJoined": "2018-12-29T03:10:45Z",
+   "publicLocationName": "Glendale, CA",
+   "responseTime": "",
+   "ratingSummary": {
+    "__typename": "RatingSummary",
+    "count": 2,
+    "average": 5
+   },
+   "itemsSold": "6",
+   "itemsPurchased": "0",
+   "followers": null,
+   "ratingAttributes": [
+    {
+     "__typename": "RatingAttribute",
+     "count": 2,
+     "value": "Item as described"
+    },
+    {
+     "__typename": "RatingAttribute",
+     "count": 2,
+     "value": "Friendly"
+    },
+    {
+     "__typename": "RatingAttribute",
+     "count": 2,
+     "value": "On time"
+    },
+    {
+     "__typename": "RatingAttribute",
+     "count": 1,
+     "value": "Communicative"
+    },
+    {
+     "__typename": "RatingAttribute",
+     "count": 1,
+     "value": "Reliable"
+    }
+   ],
+   "badges": [
+    {
+     "__typename": "UserProfileBadge",
+     "label": "Confirmed phone",
+     "icon": "https://d2fa3j67sd1nwo.cloudfront.net/images/app/morpho/phone-verified-v2-ios-3x.png"
+    },
+    {
+     "__typename": "UserProfileBadge",
+     "label": "Confirmed Facebook",
+     "icon": "https://d2fa3j67sd1nwo.cloudfront.net/images/app/morpho/facebook-connected-v2-ios-3x.png"
+    },
+    {
+     "__typename": "UserProfileBadge",
+     "label": "Confirmed email",
+     "icon": "https://d2fa3j67sd1nwo.cloudfront.net/images/app/morpho/email-verified-v2-ios-3x.png"
+    }
+   ],
+   "bio": null,
+   "featureAttributes": null,
+   "c2cPhoneNumber": null,
+   "isAutosDealer": false,
+   "isBusinessAccount": false,
+   "businessAccountId": null,
+   "isPremium": false,
+   "isSubPrimeDealer": false,
+   "isTruyouVerified": true,
+   "websiteLink": null,
+   "publicLocation": null,
+   "avatarBadges": {
+    "__typename": "UserBadges",
+    "primaryBadge": "TRUYOU",
+    "secondaryBadge": null
+   },
+   "openingHours": null,
+   "reviews": null,
+   "notActive": false,
+   "lastActive": null,
+   "chatFeatures": {
+    "__typename": "ChatFeatures",
+    "canUseP2P": true
+   },
+   "profileFeatures": {
+    "__typename": "ProfileFeatures",
+    "canClickToCall": false,
+    "canViewBusinessInfoInProfilePage": false,
+    "canViewItemsFromThisSeller": false,
+    "canViewProfileBio": false,
+    "canViewStoreInventory": false
+   },
+   "id": 10000001,
+   "isFollowedByMe": false,
+   "writtenReviews": null,
+   "businessInfo": null
+  },
+  "ROOT_QUERY": {
+   "publicProfile({\"userId\":10000001})": {
+    "__ref": "UserProfile:10000001"
+   },
+   "userListings:{\"userId\":\"10000001\"}": {
+    "__typename": "UserListingsResponse",
+    "pageCursor": null,
+    "listings": [
+     {
+      "__typename": "Listing",
+      "id": "2000000001",
+      "listingId": "4ad5df7d-18cc-5910-8f08-446640bea205",
+      "title": "ASUS TUF Gaming NVIDIA GeForce RTX 3090 OC Edition Graphics Card- PCIe 4.0, 24GB GDDR6X, HDMI 2.1, DisplayPort 1.4a",
+      "price": "1800",
+      "state": "LISTED",
+      "locationDetails": {
+       "__typename": "LocationDetails",
+       "locationName": "Glendale, CA"
+      },
+      "photos": [
+       {
+        "__typename": "Photo",
+        "uuid": "5e6c7825ff005de9a13ce4ae13d13813",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/48.jpg",
+         "width": 271,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/49.jpg",
+         "width": 271,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "ab36430e78215eadba131182d0e626f4",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/50.jpg",
+         "width": 279,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/51.jpg",
+         "width": 279,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "e7749dfd1c545316942b80e54dea8cc5",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/52.jpg",
+         "width": 619,
+         "height": 250
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/53.jpg",
+         "width": 619,
+         "height": 250
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "2b36223ea8815fca8e72c6448a910b73",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/54.jpg",
+         "width": 300,
+         "height": 249
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/55.jpg",
+         "width": 300,
+         "height": 249
+        }
+       },
+       {
+        "__typename": "Photo",
+        "uuid": "0f7bf5c170ef511fa580d0a5268210e8",
+        "list": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/56.jpg",
+         "width": 128,
+         "height": 350
+        },
+        "detail": {
+         "__typename": "Image",
+         "url": "https://images.offerup.com/fixture/57.jpg",
+         "width": 128,
+         "height": 350
+        }
+       }
+      ],
+      "vehicleAttributes": {
+       "__typename": "VehicleAttributes",
+       "vehicleMiles": null
+      },
+      "owner": {
+       "__typename": "User",
+       "profile": {
+        "__typename": "UserProfile",
+        "isSubPrimeDealer": false,
+        "isAutosDealer": false,
+        "isBusinessAccount": false
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
