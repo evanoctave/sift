@@ -1,6 +1,7 @@
 import { test } from "@playwright/test";
 
-// Regenerates docs/screenshots. Opt-in: SCREENSHOTS=1 pnpm e2e screenshots
+// Regenerates docs/screenshots. Opt-in: SCREENSHOTS=1 pnpm exec playwright test screenshots
+// The Settings page is left out on purpose: it shows a local filesystem path.
 test.skip(!process.env.SCREENSHOTS, "set SCREENSHOTS=1 to regenerate the README screenshots");
 
 const OUT = "../../docs/screenshots";
@@ -20,16 +21,4 @@ test("capture", async ({ page }, info) => {
   await page.getByText("Score capped at 25.").waitFor();
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${OUT}/detail-${tag}.png` });
-  await page.keyboard.press("Escape");
-
-});
-    await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
-    await page.getByRole("button", { name: "Watch this search" }).click();
-    await page.goto("/watchlists");
-    await page.waitForLoadState("networkidle");
-    await page.screenshot({ path: `${OUT}/watchlists.png` });
-    await page.goto("/settings");
-    await page.waitForLoadState("networkidle");
-    await page.screenshot({ path: `${OUT}/settings.png`, fullPage: false });
-  }
 });
