@@ -1,0 +1,7 @@
+# Manual market prices. An entry here wins over anything computed from eBay.
+# Keys are canonical item names (case-insensitive), exactly as shown in the UI's market panel.
+#
+# NVIDIA GeForce RTX 3090 24GB:
+#   median: 720
+#   p25: 660     # optional, defaults to median * 0.9
+#   p75: 780     # optional, defaults to median * 1.1

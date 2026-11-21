@@ -3,6 +3,9 @@
 import re
 from dataclasses import dataclass
 
+from sift.risk.textutil import first
+from sift.risk.validators.generic import Verdict
+
 # Valid VRAM sizes (GB) per model. A listing claiming anything else is wrong or lying.
 VRAM: dict[str, set[int]] = {
     "3050": {6, 8}, "3060": {8, 12}, "3060 ti": {8}, "3070": {8}, "3070 ti": {8}, "3080": {10, 12},
@@ -49,3 +52,36 @@ def parse(text: str) -> GpuSpec | None:
         v = VRAM_RE.search(text)
         return GpuSpec(brand, model, suffix, int(v.group(1)) if v else None)
     return None
+
+
+MINING = r"\bmin(?:ing|ed|er)\b|\beth(?:ereum)?\b|\bcrypto\b|\bhash\s*rate\b"
+REWORKED = r"\breflow(?:ed)?\b|\bre-?past(?:e|ed)\b|\bnew\s+thermal\s+pads\b|\breball(?:ed)?\b|\bre-?padded\b"
+DEFECT = r"\bartifact(?:s|ing)?\b|\bno\s+display\b|\bblack\s+screen\b|\boverheat(?:s|ing)?\b|\bcrash(?:es|ing)\b" \
+         r"|\bnot\s+detected\b|\bcoil\s+whine\b|\bfan\s+(?:rattle|broken|dead)\b"
+
+
+def validate(query_text: str, title: str, description: str) -> Verdict:
+    v = Verdict()
+    text = f"{title}\n{description}"
+    want, got = parse(query_text), parse(title) or parse(description)
+    if want and got:
+        if got.model != want.model or got.brand != want.brand:
+            v.limit(25, f"this is a {got.key.upper()}, not a {want.key.upper()}")
+        elif got.suffix != want.suffix:
+            v.limit(45, f"this is a {got.key.title()}, not a {want.key.title()}")
+    elif want and not got:
+        v.limit(70, "model number not stated in the listing")
+    if got and got.vram and got.key in VRAM and got.vram not in VRAM[got.key]:
+        real = "/".join(f"{x}GB" for x in sorted(VRAM[got.key]))
+        v.flags.append(("item_spec_mismatch", "VRAM does not match the model",
+                        f"an RTX {got.key.title()} has {real}; the listing says {got.vram}GB"))
+        v.delta -= 15
+        v.notes.append(f"claims {got.vram}GB VRAM, which this model never shipped with")
+    if (ev := first(MINING, text)) is not None:
+        v.flag("item_mining", "Mining use mentioned", ev)
+    if (ev := first(REWORKED, text)) is not None:
+        v.flag("item_reworked", "Card has been repasted / reworked", ev)
+    if (ev := first(DEFECT, text)) is not None:
+        v.flag("item_defect", "Described defect", ev)
+        v.limit(55, "seller describes a defect")
+    return v

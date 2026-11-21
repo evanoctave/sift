@@ -29,6 +29,7 @@ async def hash_images(s: Session, listing_id: str) -> None:
             continue
         img.phash, img.dhash, img.width, img.height = info.phash, info.dhash, info.width, info.height
         s.add(img)
+        s.commit()  # never hold a SQLite write lock across an await
 
 
 async def enrich(s: Session, adapter: MarketplaceAdapter, listing: Listing) -> list[str]:
@@ -38,6 +39,7 @@ async def enrich(s: Session, adapter: MarketplaceAdapter, listing: Listing) -> l
         try:
             upsert_listing(s, await adapter.get_detail(listing.native_id))
             listing.detail_fetched_at = now
+            s.commit()
         except AdapterError as e:
             gaps.append(f"detail page: {e}")
     if listing.seller_id:
@@ -50,9 +52,8 @@ async def enrich(s: Session, adapter: MarketplaceAdapter, listing: Listing) -> l
                 gaps.append(f"seller page: {e}")
         if seller:
             snapshot_seller(s, seller)
-    s.flush()
+    s.commit()
     await hash_images(s, listing.id)
-    s.flush()
     update_text_signature(s, listing)
     snapshot_listing(s, listing)
     s.commit()

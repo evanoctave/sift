@@ -4,6 +4,7 @@ from sqlmodel import Session, select
 
 from sift.adapters.base import RawListing, RawSeller
 from sift.db.models import Listing, ListingImage, Seller, utcnow
+from sift.risk.validators import detect
 
 MAX_IMAGES = 8
 
@@ -32,6 +33,7 @@ def upsert_listing(s: Session, raw: RawListing) -> Listing:
         row.seller_id = f"{raw.platform}:{seller_ref}"
     if raw.seller:
         upsert_seller(s, raw.seller)
+    row.category = detect(row.title)[0]
     row.last_seen = utcnow()
     row.removed_at = None
     s.add(row)

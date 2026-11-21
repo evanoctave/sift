@@ -16,3 +16,5 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+*.db-wal
+*.db-shm

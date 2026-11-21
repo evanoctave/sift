@@ -3,6 +3,9 @@
 import re
 from dataclasses import dataclass
 
+from sift.risk.textutil import first
+from sift.risk.validators.generic import Verdict
+
 FAMILIES: list[tuple[str, re.Pattern[str]]] = [
     ("Sony PlayStation 5", re.compile(r"\b(ps\s*5|playstation\s*5)\b", re.I)),
     ("Sony PlayStation 4", re.compile(r"\b(ps\s*4|playstation\s*4)\b", re.I)),
@@ -31,3 +34,26 @@ def parse(text: str) -> ConsoleSpec | None:
             edition = "digital" if DIGITAL_RE.search(text) else "disc" if DISC_RE.search(text) else None
             return ConsoleSpec(family, edition if "PlayStation" in family else None)
     return None
+
+
+BANNED = r"\bbanned\b|\bconsole\s+ban\b|\bpsn\s+ban\b|\bwon'?t\s+connect\s+online\b|\bcan(?:'?t|not)\s+(?:go|get|play)\s+online\b" \
+         r"|\boffline\s+only\b"
+NO_CONTROLLER = r"\bno\s+controllers?\b|\bconsole\s+only\b|\bwithout\s+(?:a\s+)?controller\b|\bcontroller\s+not\s+included\b"
+
+
+def validate(query_text: str, title: str, description: str) -> Verdict:
+    v = Verdict()
+    text = f"{title}\n{description}"
+    want, got = parse(query_text), parse(title) or parse(text)
+    if want and got:
+        if want.family != got.family:
+            v.limit(15, f"this is a {got.family}, not a {want.family}")
+        elif want.edition and (edition := got.edition or (parse(text) or got).edition) and edition != want.edition:
+            v.limit(40, f"{edition} edition, you asked for {want.edition}")
+    if (ev := first(BANNED, text)) is not None:
+        v.flag("item_banned", "Console is banned / cannot go online", ev)
+        v.limit(35, "banned from online play")
+    if first(NO_CONTROLLER, text, negatable=False) is not None:
+        v.delta -= 8
+        v.notes.append("no controller included")
+    return v

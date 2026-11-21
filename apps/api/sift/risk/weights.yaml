@@ -1,0 +1,90 @@
+# Trust score = base - sum(weight of every signal that fired), clamped to 0..100.
+# Negative weights are reassuring signals and add points.
+# Any signal with severity "critical" caps the final score at caps.critical, whatever else is true.
+# The LLM may move the score by at most llm_max_adjust points and can never lift that cap.
+# Edit freely (or use the sliders in Settings, which rewrite this file). Changes apply to the next scan.
+base: 78
+caps:
+  critical: 25
+levels:        # minimum score for each level; below "caution" is high_risk
+  trusted: 80
+  ok: 60
+  caution: 35
+llm_max_adjust: 10
+
+thresholds:
+  price_high_ratio: 0.55      # price below this fraction of the market median = high
+  price_med_ratio: 0.70       # ... = medium
+  high_value_usd: 250         # what counts as a high-value item
+  new_account_days: 30
+  established_days: 730
+  text_similarity: 0.8        # MinHash Jaccard above which two descriptions are "the same text"
+  vague_words: 8              # descriptions shorter than this are "vague"
+  many_units: 3               # same item listed this many times by one seller
+  spread_listings: 15         # active listings on a new account that make a category spread suspicious
+  relist_drop_ratio: 0.85     # relisted at below this fraction of the old price = a big drop
+  rating_jump_factor: 10      # ratings count multiplied by this within 30 days
+  velocity_listings: 8        # new listings from one seller within 7 days
+
+signals:
+  # ---- price
+  price_far_below_market:      {family: price, severity: high, weight: 26}
+  price_below_market:          {family: price, severity: med, weight: 12}
+  price_in_market_range:       {family: price, severity: info, weight: -4}
+  price_too_round:             {family: price, severity: low, weight: 4}
+  price_drop_after_relist:     {family: price, severity: med, weight: 10}
+  price_dropped:               {family: price, severity: info, weight: 0}
+  # ---- text
+  payment_gift_card:           {family: text, severity: critical, weight: 40}
+  verification_code_request:   {family: text, severity: critical, weight: 40}
+  offplatform_payment:         {family: text, severity: high, weight: 24}
+  payment_wire_crypto:         {family: text, severity: high, weight: 24}
+  obfuscated_contact:          {family: text, severity: high, weight: 20}
+  offplatform_contact:         {family: text, severity: med, weight: 14}
+  script_military:             {family: text, severity: high, weight: 22}
+  script_deposit:              {family: text, severity: high, weight: 20}
+  script_shipping_only_local:  {family: text, severity: med, weight: 12}
+  script_send_number:          {family: text, severity: med, weight: 12}
+  script_third_party:          {family: text, severity: low, weight: 6}
+  script_urgency:              {family: text, severity: low, weight: 6}
+  text_copied_other_seller:    {family: text, severity: high, weight: 24}
+  text_copied_by_newer:        {family: text, severity: info, weight: 0}
+  text_vague:                  {family: text, severity: low, weight: 6}
+  llm_inconsistency:           {family: text, severity: med, weight: 10}
+  # ---- images
+  image_reused_other_seller:   {family: images, severity: high, weight: 26}
+  image_copied_by_newer:       {family: images, severity: info, weight: 0}
+  image_stock:                 {family: images, severity: med, weight: 12}
+  image_none:                  {family: images, severity: med, weight: 12}
+  image_few:                   {family: images, severity: low, weight: 5}
+  image_screenshot:            {family: images, severity: med, weight: 10}
+  vision_item_mismatch:        {family: images, severity: med, weight: 12}
+  vision_concern:              {family: images, severity: low, weight: 6}
+  # ---- seller (only what the platform itself shows)
+  seller_new_account_high_value: {family: seller, severity: high, weight: 24}
+  seller_new_account:          {family: seller, severity: low, weight: 6}
+  seller_no_feedback:          {family: seller, severity: low, weight: 6}
+  seller_low_feedback:         {family: seller, severity: med, weight: 14}
+  seller_many_same_item:       {family: seller, severity: med, weight: 10}
+  seller_category_spread:      {family: seller, severity: high, weight: 20}
+  seller_location_mismatch:    {family: seller, severity: low, weight: 8}
+  seller_unknown:              {family: seller, severity: low, weight: 4}
+  seller_established:          {family: seller, severity: info, weight: -8}
+  seller_verified:             {family: seller, severity: info, weight: -5}
+  # ---- history (only what our own snapshots show)
+  history_reposted_new_seller: {family: history, severity: high, weight: 14}
+  history_delete_repost:       {family: history, severity: med, weight: 8}
+  history_rating_jump:         {family: history, severity: med, weight: 12}
+  history_listing_velocity:    {family: history, severity: med, weight: 8}
+  # ---- item (category validators)
+  item_activation_lock:        {family: item, severity: critical, weight: 40}
+  item_box_only:               {family: item, severity: critical, weight: 40}
+  item_locked:                 {family: item, severity: high, weight: 22}
+  item_mdm:                    {family: item, severity: high, weight: 22}
+  item_bypass:                 {family: item, severity: high, weight: 18}
+  item_banned:                 {family: item, severity: high, weight: 22}
+  item_defect:                 {family: item, severity: high, weight: 20}
+  item_for_parts:              {family: item, severity: high, weight: 18}
+  item_spec_mismatch:          {family: item, severity: high, weight: 16}
+  item_mining:                 {family: item, severity: med, weight: 10}
+  item_reworked:               {family: item, severity: low, weight: 6}
