@@ -1,0 +1,33 @@
+# docker compose up --build            -> api + web on SQLite
+# docker compose --profile pg up       -> also starts Postgres. To use it, set in .env:
+#   DATABASE_URL=postgresql+psycopg://sift:sift@db/sift   (and `uv add psycopg[binary]` in apps/api)
+services:
+  api:
+    build: apps/api
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - sift-data:/data
+      - fb-profile:/root/.sift
+    restart: unless-stopped
+  web:
+    build:
+      context: apps/web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports: ["3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    profiles: [pg]
+    environment:
+      POSTGRES_USER: sift
+      POSTGRES_PASSWORD: sift
+      POSTGRES_DB: sift
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+volumes:
+  sift-data:
+  fb-profile:
+  pg-data:

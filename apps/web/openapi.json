@@ -1,0 +1,984 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Sift",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/search": {
+   "post": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Create Search",
+    "operationId": "create_search_api_search_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchCreated"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/search/{search_id}/stream": {
+   "get": {
+    "tags": [
+     "search"
+    ],
+    "summary": "Stream Search",
+    "operationId": "stream_search_api_search__search_id__stream_get",
+    "parameters": [
+     {
+      "name": "search_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Search Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StreamEvents"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Health Api Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "DoneEvent": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "hidden": {
+      "type": "integer",
+      "title": "Hidden"
+     },
+     "market": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MarketOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "hidden",
+     "market"
+    ],
+    "title": "DoneEvent"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ListingOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency",
+      "default": "USD"
+     },
+     "url": {
+      "type": "string",
+      "title": "Url"
+     },
+     "images": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Images"
+     },
+     "condition": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Condition"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "distance_miles": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distance Miles"
+     },
+     "shipping": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shipping"
+     },
+     "posted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Posted At"
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "title": "First Seen"
+     },
+     "seller": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SellerOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "platform",
+     "title",
+     "description",
+     "price",
+     "currency",
+     "url",
+     "images",
+     "condition",
+     "location",
+     "distance_miles",
+     "shipping",
+     "posted_at",
+     "first_seen",
+     "seller"
+    ],
+    "title": "ListingOut"
+   },
+   "MarketOut": {
+    "properties": {
+     "item": {
+      "type": "string",
+      "title": "Item"
+     },
+     "median": {
+      "type": "number",
+      "title": "Median"
+     },
+     "p25": {
+      "type": "number",
+      "title": "P25"
+     },
+     "p75": {
+      "type": "number",
+      "title": "P75"
+     },
+     "n": {
+      "type": "integer",
+      "title": "N"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "prices": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Prices"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item",
+     "median",
+     "p25",
+     "p75",
+     "n",
+     "source",
+     "prices",
+     "updated_at"
+    ],
+    "title": "MarketOut"
+   },
+   "MatchResult": {
+    "properties": {
+     "score": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Score"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     },
+     "hidden_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hidden Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "score",
+     "notes",
+     "hidden_reason"
+    ],
+    "title": "MatchResult"
+   },
+   "ParsedEvent": {
+    "properties": {
+     "search_id": {
+      "type": "string",
+      "title": "Search Id"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "query": {
+      "$ref": "#/components/schemas/StructuredQuery"
+     },
+     "parser": {
+      "type": "string",
+      "title": "Parser",
+      "default": "regex"
+     }
+    },
+    "type": "object",
+    "required": [
+     "search_id",
+     "text",
+     "query",
+     "parser"
+    ],
+    "title": "ParsedEvent"
+   },
+   "PlatformEvent": {
+    "properties": {
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count",
+      "default": 0
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "mock": {
+      "type": "boolean",
+      "title": "Mock",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "platform",
+     "count",
+     "message",
+     "mock"
+    ],
+    "title": "PlatformEvent"
+   },
+   "RiskReport": {
+    "properties": {
+     "trust_score": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Trust Score"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "trusted",
+       "ok",
+       "caution",
+       "high_risk"
+      ],
+      "title": "Level"
+     },
+     "signals": {
+      "items": {
+       "$ref": "#/components/schemas/Signal"
+      },
+      "type": "array",
+      "title": "Signals"
+     },
+     "llm_summary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Summary"
+     },
+     "llm_adjustment": {
+      "type": "integer",
+      "title": "Llm Adjustment",
+      "default": 0
+     },
+     "hard_flags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Hard Flags"
+     }
+    },
+    "type": "object",
+    "required": [
+     "trust_score",
+     "level",
+     "signals",
+     "llm_summary",
+     "llm_adjustment",
+     "hard_flags"
+    ],
+    "title": "RiskReport"
+   },
+   "ScoredListing": {
+    "properties": {
+     "listing": {
+      "$ref": "#/components/schemas/ListingOut"
+     },
+     "match": {
+      "$ref": "#/components/schemas/MatchResult"
+     },
+     "risk": {
+      "$ref": "#/components/schemas/RiskReport"
+     }
+    },
+    "type": "object",
+    "required": [
+     "listing",
+     "match",
+     "risk"
+    ],
+    "title": "ScoredListing"
+   },
+   "SearchCreated": {
+    "properties": {
+     "search_id": {
+      "type": "string",
+      "title": "Search Id"
+     },
+     "parsed_query": {
+      "$ref": "#/components/schemas/StructuredQuery"
+     }
+    },
+    "type": "object",
+    "required": [
+     "search_id",
+     "parsed_query"
+    ],
+    "title": "SearchCreated"
+   },
+   "SearchRequest": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/StructuredQuery"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "SearchRequest"
+   },
+   "SellerOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "joined": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Joined"
+     },
+     "rating": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rating"
+     },
+     "rating_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rating Count"
+     },
+     "feedback_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Feedback Pct"
+     },
+     "badges": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Badges"
+     },
+     "active_listings": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active Listings"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "platform",
+     "name",
+     "joined",
+     "rating",
+     "rating_count",
+     "feedback_pct",
+     "badges",
+     "active_listings",
+     "location",
+     "url"
+    ],
+    "title": "SellerOut"
+   },
+   "Signal": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "family": {
+      "type": "string",
+      "enum": [
+       "price",
+       "text",
+       "images",
+       "seller",
+       "history",
+       "item"
+      ],
+      "title": "Family"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "info",
+       "low",
+       "med",
+       "high",
+       "critical"
+      ],
+      "title": "Severity"
+     },
+     "weight": {
+      "type": "number",
+      "title": "Weight"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "evidence": {
+      "type": "string",
+      "title": "Evidence"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "family",
+     "severity",
+     "weight",
+     "title",
+     "evidence",
+     "source"
+    ],
+    "title": "Signal"
+   },
+   "StreamEvents": {
+    "properties": {
+     "parsed": {
+      "$ref": "#/components/schemas/ParsedEvent"
+     },
+     "platform_started": {
+      "$ref": "#/components/schemas/PlatformEvent"
+     },
+     "listing": {
+      "$ref": "#/components/schemas/ListingOut"
+     },
+     "listing_scored": {
+      "$ref": "#/components/schemas/ScoredListing"
+     },
+     "platform_error": {
+      "$ref": "#/components/schemas/PlatformEvent"
+     },
+     "platform_done": {
+      "$ref": "#/components/schemas/PlatformEvent"
+     },
+     "done": {
+      "$ref": "#/components/schemas/DoneEvent"
+     }
+    },
+    "type": "object",
+    "required": [
+     "parsed",
+     "platform_started",
+     "listing",
+     "listing_scored",
+     "platform_error",
+     "platform_done",
+     "done"
+    ],
+    "title": "StreamEvents",
+    "description": "Never returned as-is: documents the payload of each SSE event name for the generated client."
+   },
+   "StructuredQuery": {
+    "properties": {
+     "keywords": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Keywords"
+     },
+     "must_include": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Must Include"
+     },
+     "exclude": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Exclude"
+     },
+     "min_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Price"
+     },
+     "max_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Price"
+     },
+     "currency": {
+      "type": "string",
+      "const": "USD",
+      "title": "Currency",
+      "default": "USD"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "radius_miles": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Radius Miles"
+     },
+     "condition": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "enum": [
+          "new",
+          "used",
+          "refurb",
+          "parts"
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Condition"
+     },
+     "pickup_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pickup Only"
+     },
+     "shipping_ok": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shipping Ok"
+     },
+     "category_hint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Hint"
+     },
+     "platforms": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Platforms"
+     },
+     "canonical_item": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canonical Item"
+     }
+    },
+    "type": "object",
+    "title": "StructuredQuery"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}
