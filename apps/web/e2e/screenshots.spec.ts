@@ -9,7 +9,7 @@ test("capture", async ({ page }, info) => {
   const tag = info.project.name;
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  await page.screenshot({ path: `${OUT}/home-${tag}.png` });
+  if (tag === "desktop") await page.screenshot({ path: `${OUT}/home-desktop.png` });
 
   await page.getByRole("button", { name: /^rtx 3090 under/ }).click();
   await page.getByText(/\d+ listings/).waitFor({ timeout: 45_000 });
@@ -22,11 +22,7 @@ test("capture", async ({ page }, info) => {
   await page.screenshot({ path: `${OUT}/detail-${tag}.png` });
   await page.keyboard.press("Escape");
 
-  if (tag === "desktop") {
-    await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(500); // let colour transitions finish
-    await page.screenshot({ path: `${OUT}/results-light.png` });
+});
     await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
     await page.getByRole("button", { name: "Watch this search" }).click();
     await page.goto("/watchlists");

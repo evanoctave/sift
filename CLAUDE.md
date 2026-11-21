@@ -34,3 +34,16 @@ There is no `make` on this Windows machine: run the recipe lines from the `Makef
 - Tests never touch live sites; adapter parsers are tested against `tests/fixtures/`.
   `ADAPTER_MODE=mock` serves the seeded dataset in `sift/mock_data/`.
 - Secrets only in `.env` (gitignored).
+
+## Things that bit us (keep doing these)
+- **Commit before every `await` that follows a DB write.** Sessions are sync inside async code; a SQLite write
+  lock held across an await deadlocks the other adapter tasks ("database is locked").
+- Real adapters: eBay = official Browse API over httpx; OfferUp and Facebook = Playwright page loads, parsing
+  embedded JSON. All page-structure knowledge lives in `adapters/*_selectors.py`.
+- Fixtures: `scripts/inspect_*.py` write raw dumps to `tests/fixtures/<platform>/raw/` (gitignored, contains
+  real people's names and photos) and anonymised fixtures next to it. Only the anonymised ones are committed.
+- Two listings sharing a photo or text: only the later one is penalised, and a similar-price copy on another
+  platform from a non-new account counts as cross-posting, not theft (`Ctx.likely_cross_post`).
+- Price signals only fire when the match score is at least 60; listings under 20% match are hidden.
+- Watchlists: first run records a baseline without notifying; scheduled runs skip the LLM unless `WATCHLIST_LLM=true`.
+- On this Windows box Python's default file encoding is cp1252: always pass `encoding="utf-8"`.
