@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     llm_fast_model: str = "claude-haiku-5-5"
     llm_strong_model: str = "claude-sonnet-5-5"
     llm_vision: bool = False
+    llm_review: bool = True  # per-listing LLM summary (the costly part; results are cached by content)
+    llm_review_max: int = 20  # at most this many listings reviewed per search
     local_llm_base_url: str = "http://localhost:11434/v1"
     local_llm_model: str = "llama3.2"
     llm_timeout_s: float = 30.0

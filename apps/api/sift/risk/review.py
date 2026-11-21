@@ -59,7 +59,8 @@ async def review_listing(s: Session, listing: Listing, q: StructuredQuery, repor
         images = [d for d in [await load_image(u) for u in urls[:3]] if d]
     user = (f"The buyer is looking for: {q.canonical_item or q.text}\n"
             f"Rule engine score: {report.trust_score}/100. Findings:\n{facts}\n"
-            f"Photos attached: {len(images)}\nThe listing follows.")
+            f"The listing has {len(urls)} photo(s); {len(images)} of them are attached for you to look at.\n"
+            f"The listing follows.")
     listing_blob = (f"platform: {listing.platform}\ntitle: {listing.title}\nprice: {listing.price} {listing.currency}\n"
                     f"condition: {listing.condition}\nlocation: {listing.location}\nseller: {seller_line}\n"
                     f"description:\n{listing.description or '(none)'}")

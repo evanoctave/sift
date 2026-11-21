@@ -12,6 +12,7 @@ from sift.adapters import get_adapters
 from sift.adapters.base import MarketplaceAdapter
 from sift.adapters.mock import MockAdapter
 from sift.api.schemas import DoneEvent, MarketOut, PlatformEvent, ScoredListing, listing_out
+from sift.config import get_settings
 from sift.db.models import Listing, Search, SearchResult
 from sift.db.session import new_session
 from sift.llm.provider import get_llm
@@ -101,7 +102,8 @@ class _Run:
                         await enrich(s, adapter, listing)
                         scored = self.score(s, listing)
                     await self.out.put(("listing_scored", scored))
-                    if self.use_llm and not scored.match.hidden_reason and scored.match.score >= LLM_MIN_MATCH:
+                    if self.use_llm and not scored.match.hidden_reason and scored.match.score >= LLM_MIN_MATCH \
+                            and len(self.followups) < get_settings().llm_review_max:
                         self.followups.append(asyncio.create_task(self.llm_followup(lid)))
                 except Exception as e:  # one bad listing must not take the platform down
                     log.exception("listing_failed", listing=lid, error=str(e))
@@ -134,7 +136,7 @@ async def _market(q: StructuredQuery) -> MarketOut | None:
 
 async def search_events(q: StructuredQuery, search_id: str | None = None,
                         use_llm: bool = True) -> AsyncIterator[Event]:
-    run = _Run(q=q, search_id=search_id, use_llm=use_llm and get_llm().enabled)
+    run = _Run(q=q, search_id=search_id, use_llm=use_llm and get_llm().enabled and get_settings().llm_review)
     run.market_task = asyncio.create_task(_market(q))
     tasks = [asyncio.create_task(run.platform(a)) for a in get_adapters(q.platforms)]
 
