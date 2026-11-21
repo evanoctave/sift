@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { api, imageUrl, type Schemas } from "@/lib/api";
+import { QueryChips } from "@/components/query-chips";
+import { api, imageUrl, type Schemas, type StructuredQuery } from "@/lib/api";
 import { useSearch } from "@/hooks/use-search";
 
 export default function Home() {
@@ -9,10 +10,14 @@ export default function Home() {
   const [searchId, setSearchId] = useState<string | null>(null);
   const search = useSearch(searchId);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const res = await api<Schemas["SearchCreated"]>("/api/search", { method: "POST", body: JSON.stringify({ text }) });
+  async function run(query?: StructuredQuery) {
+    const res = await api<Schemas["SearchCreated"]>("/api/search", { method: "POST", body: JSON.stringify({ text, query }) });
     setSearchId(res.search_id);
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    void run();
   }
 
   return (
@@ -27,6 +32,7 @@ export default function Home() {
         />
         <button className="rounded-md border px-4">Search</button>
       </form>
+      {search.query && <div className="mt-3"><QueryChips query={search.query} onChange={run} /></div>}
       <p className="mt-3 text-sm">
         {Object.entries(search.platforms).map(([p, st]) => `${p} ${st.status === "error" ? "degraded" : st.count}`).join(" · ")}
       </p>
