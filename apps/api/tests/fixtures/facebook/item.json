@@ -1,0 +1,109 @@
+[
+ {
+  "marketplace_product_details_page": {
+   "target": {
+    "id": "900000000000000",
+    "marketplace_listing_title": "NVIDIA GeForce RTX 4 SLOT NVLINK BRIDGE for 3090 Cards - Space Gray",
+    "listing_price": {
+     "formatted_amount_zeros_stripped": "$900",
+     "amount_with_offset_in_currency": "90000",
+     "amount": "900.00",
+     "currency": "USD"
+    },
+    "redacted_description": {
+     "text": "Selling my card, works great. Used for gaming only, never overclocked. Pickup in Fremont, cash or Zelle."
+    },
+    "creation_time": 1795167249,
+    "location_text": {
+     "text": "Fremont, CA"
+    },
+    "delivery_types": [
+     "IN_PERSON"
+    ],
+    "is_shipping_offered": false,
+    "attribute_data": [
+     {
+      "attribute_name": "Condition",
+      "value": "used_like_new",
+      "label": "Used - like new"
+     }
+    ],
+    "marketplace_listing_seller": {
+     "__typename": "User",
+     "name": "Sample Seller",
+     "id": "900000000000004",
+     "user_id": "900000000000004",
+     "__isActor": "User",
+     "marketplace_ratings_stats_by_role_v2": {
+      "seller_ratings_are_private": false,
+      "seller_stats": {
+       "five_star_ratings_average": 5,
+       "five_star_total_rating_count_by_role": 2
+      },
+      "seller_buyer_combined": {
+       "five_star_ratings_average": 5,
+       "five_star_total_rating_count_by_role": 7,
+       "ratings_are_private": false
+      }
+     },
+     "__isProfile": "User",
+     "marketplace_user_profile": {
+      "c2c_orders_shipped": null,
+      "id": "900000000000039"
+     },
+     "__isActorWithCustomizableCommerceProfile": "User",
+     "join_time": 1343777520,
+     "marketplace_should_display_verified_badge": false,
+     "should_display_true_blue_badge_mp": false
+    },
+    "is_sold": false,
+    "is_pending": false,
+    "is_live": true,
+    "renderable_listing_status": "AVAILABLE",
+    "share_uri": "https://www.facebook.com/marketplace/item/900000000000000/"
+   }
+  },
+  "listing_photos": [
+   {
+    "__typename": "CatalogMarketplaceEnhancementTransformedImage",
+    "accessibility_caption": null,
+    "image": {
+     "height": 960,
+     "width": 720,
+     "uri": "https://scontent.example.invalid/fixture/11.jpg"
+    },
+    "id": "900000000000001"
+   },
+   {
+    "__typename": "ProductImage",
+    "accessibility_caption": null,
+    "image": {
+     "height": 720,
+     "width": 960,
+     "uri": "https://scontent.example.invalid/fixture/12.jpg"
+    },
+    "id": "900000000000040"
+   },
+   {
+    "__typename": "ProductImage",
+    "accessibility_caption": null,
+    "image": {
+     "height": 720,
+     "width": 960,
+     "uri": "https://scontent.example.invalid/fixture/13.jpg"
+    },
+    "id": "900000000000041"
+   },
+   {
+    "__typename": "ProductImage",
+    "accessibility_caption": null,
+    "image": {
+     "height": 720,
+     "width": 960,
+     "uri": "https://scontent.example.invalid/fixture/14.jpg"
+    },
+    "id": "900000000000042"
+   }
+  ]
+ }
+]
