@@ -38,6 +38,168 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/listings/{listing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Listing */
+        get: operations["get_listing_api_listings__listing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sellers/{platform}/{seller_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Seller */
+        get: operations["get_seller_api_sellers__platform___seller_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/market": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Market
+         * @description Median, p25, p75, sample size and source for an item ("rtx 3090" or a canonical name).
+         */
+        get: operations["get_market_api_market_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/adapters/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Adapters Health */
+        get: operations["adapters_health_api_adapters_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Settings */
+        get: operations["read_settings_api_settings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/weights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Weights */
+        get: operations["read_weights_api_settings_weights_get"];
+        /**
+         * Write Weights
+         * @description Rewrites only the `weight:` numbers in weights.yaml, so its comments and layout survive.
+         */
+        put: operations["write_weights_api_settings_weights_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/searches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent Searches */
+        get: operations["recent_searches_api_searches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/watchlists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Watchlists */
+        get: operations["list_watchlists_api_watchlists_get"];
+        put?: never;
+        /** Create Watchlist */
+        post: operations["create_watchlist_api_watchlists_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/watchlists/{watchlist_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Watchlist */
+        delete: operations["delete_watchlist_api_watchlists__watchlist_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Watchlist */
+        patch: operations["update_watchlist_api_watchlists__watchlist_id__patch"];
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -59,6 +221,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdapterHealth */
+        AdapterHealth: {
+            /** Platform */
+            platform: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded" | "not_configured";
+            /** Detail */
+            detail: string | null;
+            /**
+             * Mock
+             * @default false
+             */
+            mock: boolean;
+        };
         /** DoneEvent */
         DoneEvent: {
             /** Total */
@@ -71,6 +250,45 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImageDetail */
+        ImageDetail: {
+            /** Url */
+            url: string;
+            /** Also In */
+            also_in: components["schemas"]["ImageMatch"][];
+        };
+        /** ImageMatch */
+        ImageMatch: {
+            /** Listing Id */
+            listing_id: string;
+            /** Title */
+            title: string;
+            /** Platform */
+            platform: string;
+            /** Same Seller */
+            same_seller: boolean;
+            /** Removed */
+            removed: boolean;
+        };
+        /** ListingDetail */
+        ListingDetail: {
+            listing: components["schemas"]["ListingOut"];
+            match: components["schemas"]["MatchResult"] | null;
+            risk: components["schemas"]["RiskReport"] | null;
+            /** Images */
+            images: components["schemas"]["ImageDetail"][];
+            /** Price History */
+            price_history: components["schemas"]["PricePoint"][];
+            market: components["schemas"]["MarketOut"] | null;
+            seller: components["schemas"]["SellerDetail"] | null;
+            /**
+             * First Seen
+             * Format: date-time
+             */
+            first_seen: string;
+            /** Removed At */
+            removed_at: string | null;
         };
         /** ListingOut */
         ListingOut: {
@@ -171,6 +389,30 @@ export interface components {
              */
             mock: boolean;
         };
+        /** PricePoint */
+        PricePoint: {
+            /**
+             * Seen At
+             * Format: date-time
+             */
+            seen_at: string;
+            /** Price */
+            price: number | null;
+        };
+        /** RecentSearch */
+        RecentSearch: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Total */
+            total: number | null;
+        };
         /** RiskReport */
         RiskReport: {
             /** Trust Score */
@@ -210,6 +452,40 @@ export interface components {
             text: string;
             query?: components["schemas"]["StructuredQuery"] | null;
         };
+        /** SellerDetail */
+        SellerDetail: {
+            seller: components["schemas"]["SellerOut"];
+            /**
+             * First Seen
+             * Format: date-time
+             */
+            first_seen: string;
+            /** Snapshots */
+            snapshots: components["schemas"]["SellerSnapshotOut"][];
+            /** Listings */
+            listings: components["schemas"]["SellerListing"][];
+        };
+        /** SellerListing */
+        SellerListing: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Price */
+            price: number | null;
+            /**
+             * First Seen
+             * Format: date-time
+             */
+            first_seen: string;
+            /**
+             * Last Seen
+             * Format: date-time
+             */
+            last_seen: string;
+            /** Removed At */
+            removed_at: string | null;
+        };
         /** SellerOut */
         SellerOut: {
             /** Id */
@@ -234,6 +510,53 @@ export interface components {
             location: string | null;
             /** Url */
             url: string | null;
+        };
+        /** SellerSnapshotOut */
+        SellerSnapshotOut: {
+            /**
+             * Seen At
+             * Format: date-time
+             */
+            seen_at: string;
+            /** Rating */
+            rating: number | null;
+            /** Rating Count */
+            rating_count: number | null;
+            /** Active Listings */
+            active_listings: number | null;
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            /** Adapter Mode */
+            adapter_mode: string;
+            /** Default Location */
+            default_location: string;
+            /** Default Radius Miles */
+            default_radius_miles: number;
+            /** Llm Provider */
+            llm_provider: string;
+            /** Llm Enabled */
+            llm_enabled: boolean;
+            /** Llm Fast Model */
+            llm_fast_model: string;
+            /** Llm Strong Model */
+            llm_strong_model: string;
+            /** Llm Vision */
+            llm_vision: boolean;
+            /** Llm Last Error */
+            llm_last_error: string | null;
+            /** Anthropic Key Set */
+            anthropic_key_set: boolean;
+            /** Ebay Keys Set */
+            ebay_keys_set: boolean;
+            /** Fb Profile Exists */
+            fb_profile_exists: boolean;
+            /** Fb Profile Dir */
+            fb_profile_dir: string;
+            /** Notify Channels */
+            notify_channels: string[];
+            /** Scheduler Enabled */
+            scheduler_enabled: boolean;
         };
         /** Signal */
         Signal: {
@@ -319,6 +642,112 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** WatchlistIn */
+        WatchlistIn: {
+            /** Name */
+            name: string;
+            query: components["schemas"]["StructuredQuery"];
+            /**
+             * Interval Min
+             * @default 30
+             */
+            interval_min: number;
+            /**
+             * Min Trust
+             * @default 70
+             */
+            min_trust: number;
+            /** Max Price */
+            max_price?: number | null;
+            /** Channels */
+            channels?: string[];
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+        };
+        /** WatchlistOut */
+        WatchlistOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            query: components["schemas"]["StructuredQuery"];
+            /** Interval Min */
+            interval_min: number;
+            /** Min Trust */
+            min_trust: number;
+            /** Max Price */
+            max_price: number | null;
+            /** Channels */
+            channels: string[];
+            /** Enabled */
+            enabled: boolean;
+            /** Last Run */
+            last_run: string | null;
+            /** Last Error */
+            last_error: string | null;
+            /** New Matches */
+            new_matches: number;
+            /** Total Matches */
+            total_matches: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** WatchlistPatch */
+        WatchlistPatch: {
+            /** Name */
+            name?: string | null;
+            /** Interval Min */
+            interval_min?: number | null;
+            /** Min Trust */
+            min_trust?: number | null;
+            /** Max Price */
+            max_price?: number | null;
+            /** Channels */
+            channels?: string[] | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
+        /** WeightRow */
+        WeightRow: {
+            /** Id */
+            id: string;
+            /**
+             * Family
+             * @enum {string}
+             */
+            family: "price" | "text" | "images" | "seller" | "history" | "item";
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "info" | "low" | "med" | "high" | "critical";
+            /** Weight */
+            weight: number;
+        };
+        /** WeightsOut */
+        WeightsOut: {
+            /** Base */
+            base: number;
+            /** Critical Cap */
+            critical_cap: number;
+            /** Llm Max Adjust */
+            llm_max_adjust: number;
+            /** Signals */
+            signals: components["schemas"]["WeightRow"][];
+        };
+        /** WeightsUpdate */
+        WeightsUpdate: {
+            /** Weights */
+            weights?: {
+                [key: string]: number;
+            };
+        };
     };
     responses: never;
     parameters: never;
@@ -379,6 +808,333 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StreamEvents"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_listing_api_listings__listing_id__get: {
+        parameters: {
+            query?: {
+                search_id?: string | null;
+            };
+            header?: never;
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListingDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_seller_api_sellers__platform___seller_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                platform: string;
+                seller_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SellerDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_market_api_market_get: {
+        parameters: {
+            query: {
+                item: string;
+                refresh?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adapters_health_api_adapters_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdapterHealth"][];
+                };
+            };
+        };
+    };
+    read_settings_api_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+        };
+    };
+    read_weights_api_settings_weights_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeightsOut"];
+                };
+            };
+        };
+    };
+    write_weights_api_settings_weights_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WeightsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeightsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recent_searches_api_searches_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecentSearch"][];
+                };
+            };
+        };
+    };
+    list_watchlists_api_watchlists_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistOut"][];
+                };
+            };
+        };
+    };
+    create_watchlist_api_watchlists_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchlistIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_watchlist_api_watchlists__watchlist_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                watchlist_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_watchlist_api_watchlists__watchlist_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                watchlist_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchlistPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistOut"];
                 };
             };
             /** @description Validation Error */

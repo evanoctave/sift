@@ -88,6 +88,449 @@
     }
    }
   },
+  "/api/listings/{listing_id}": {
+   "get": {
+    "tags": [
+     "detail"
+    ],
+    "summary": "Get Listing",
+    "operationId": "get_listing_api_listings__listing_id__get",
+    "parameters": [
+     {
+      "name": "listing_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Listing Id"
+      }
+     },
+     {
+      "name": "search_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListingDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sellers/{platform}/{seller_id}": {
+   "get": {
+    "tags": [
+     "detail"
+    ],
+    "summary": "Get Seller",
+    "operationId": "get_seller_api_sellers__platform___seller_id__get",
+    "parameters": [
+     {
+      "name": "platform",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Platform"
+      }
+     },
+     {
+      "name": "seller_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Seller Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SellerDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/market": {
+   "get": {
+    "tags": [
+     "detail"
+    ],
+    "summary": "Get Market",
+    "description": "Median, p25, p75, sample size and source for an item (\"rtx 3090\" or a canonical name).",
+    "operationId": "get_market_api_market_get",
+    "parameters": [
+     {
+      "name": "item",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Item"
+      }
+     },
+     {
+      "name": "refresh",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Refresh"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MarketOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/adapters/health": {
+   "get": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Adapters Health",
+    "operationId": "adapters_health_api_adapters_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AdapterHealth"
+         },
+         "type": "array",
+         "title": "Response Adapters Health Api Adapters Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Read Settings",
+    "operationId": "read_settings_api_settings_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/settings/weights": {
+   "get": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Read Weights",
+    "operationId": "read_weights_api_settings_weights_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeightsOut"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Write Weights",
+    "description": "Rewrites only the `weight:` numbers in weights.yaml, so its comments and layout survive.",
+    "operationId": "write_weights_api_settings_weights_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WeightsUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeightsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/searches": {
+   "get": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Recent Searches",
+    "operationId": "recent_searches_api_searches_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RecentSearch"
+         },
+         "type": "array",
+         "title": "Response Recent Searches Api Searches Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/watchlists": {
+   "get": {
+    "tags": [
+     "watchlists"
+    ],
+    "summary": "List Watchlists",
+    "operationId": "list_watchlists_api_watchlists_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/WatchlistOut"
+         },
+         "type": "array",
+         "title": "Response List Watchlists Api Watchlists Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "watchlists"
+    ],
+    "summary": "Create Watchlist",
+    "operationId": "create_watchlist_api_watchlists_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WatchlistIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WatchlistOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/watchlists/{watchlist_id}": {
+   "patch": {
+    "tags": [
+     "watchlists"
+    ],
+    "summary": "Update Watchlist",
+    "operationId": "update_watchlist_api_watchlists__watchlist_id__patch",
+    "parameters": [
+     {
+      "name": "watchlist_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Watchlist Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WatchlistPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WatchlistOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "watchlists"
+    ],
+    "summary": "Delete Watchlist",
+    "operationId": "delete_watchlist_api_watchlists__watchlist_id__delete",
+    "parameters": [
+     {
+      "name": "watchlist_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Watchlist Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/health": {
    "get": {
     "summary": "Health",
@@ -113,6 +556,47 @@
  },
  "components": {
   "schemas": {
+   "AdapterHealth": {
+    "properties": {
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded",
+       "not_configured"
+      ],
+      "title": "Status"
+     },
+     "detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Detail"
+     },
+     "mock": {
+      "type": "boolean",
+      "title": "Mock",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "platform",
+     "status",
+     "detail",
+     "mock"
+    ],
+    "title": "AdapterHealth"
+   },
    "DoneEvent": {
     "properties": {
      "total": {
@@ -154,6 +638,151 @@
     },
     "type": "object",
     "title": "HTTPValidationError"
+   },
+   "ImageDetail": {
+    "properties": {
+     "url": {
+      "type": "string",
+      "title": "Url"
+     },
+     "also_in": {
+      "items": {
+       "$ref": "#/components/schemas/ImageMatch"
+      },
+      "type": "array",
+      "title": "Also In"
+     }
+    },
+    "type": "object",
+    "required": [
+     "url",
+     "also_in"
+    ],
+    "title": "ImageDetail"
+   },
+   "ImageMatch": {
+    "properties": {
+     "listing_id": {
+      "type": "string",
+      "title": "Listing Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "same_seller": {
+      "type": "boolean",
+      "title": "Same Seller"
+     },
+     "removed": {
+      "type": "boolean",
+      "title": "Removed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "listing_id",
+     "title",
+     "platform",
+     "same_seller",
+     "removed"
+    ],
+    "title": "ImageMatch"
+   },
+   "ListingDetail": {
+    "properties": {
+     "listing": {
+      "$ref": "#/components/schemas/ListingOut"
+     },
+     "match": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MatchResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "risk": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RiskReport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "images": {
+      "items": {
+       "$ref": "#/components/schemas/ImageDetail"
+      },
+      "type": "array",
+      "title": "Images"
+     },
+     "price_history": {
+      "items": {
+       "$ref": "#/components/schemas/PricePoint"
+      },
+      "type": "array",
+      "title": "Price History"
+     },
+     "market": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MarketOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "seller": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SellerDetail"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "title": "First Seen"
+     },
+     "removed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Removed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "listing",
+     "match",
+     "risk",
+     "images",
+     "price_history",
+     "market",
+     "seller",
+     "first_seen",
+     "removed_at"
+    ],
+    "title": "ListingDetail"
    },
    "ListingOut": {
     "properties": {
@@ -451,6 +1080,68 @@
     ],
     "title": "PlatformEvent"
    },
+   "PricePoint": {
+    "properties": {
+     "seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Seen At"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seen_at",
+     "price"
+    ],
+    "title": "PricePoint"
+   },
+   "RecentSearch": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "created_at",
+     "total"
+    ],
+    "title": "RecentSearch"
+   },
    "RiskReport": {
     "properties": {
      "trust_score": {
@@ -572,6 +1263,95 @@
      "text"
     ],
     "title": "SearchRequest"
+   },
+   "SellerDetail": {
+    "properties": {
+     "seller": {
+      "$ref": "#/components/schemas/SellerOut"
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "title": "First Seen"
+     },
+     "snapshots": {
+      "items": {
+       "$ref": "#/components/schemas/SellerSnapshotOut"
+      },
+      "type": "array",
+      "title": "Snapshots"
+     },
+     "listings": {
+      "items": {
+       "$ref": "#/components/schemas/SellerListing"
+      },
+      "type": "array",
+      "title": "Listings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seller",
+     "first_seen",
+     "snapshots",
+     "listings"
+    ],
+    "title": "SellerDetail"
+   },
+   "SellerListing": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "title": "First Seen"
+     },
+     "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Last Seen"
+     },
+     "removed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Removed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "price",
+     "first_seen",
+     "last_seen",
+     "removed_at"
+    ],
+    "title": "SellerListing"
    },
    "SellerOut": {
     "properties": {
@@ -695,6 +1475,149 @@
      "url"
     ],
     "title": "SellerOut"
+   },
+   "SellerSnapshotOut": {
+    "properties": {
+     "seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Seen At"
+     },
+     "rating": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rating"
+     },
+     "rating_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rating Count"
+     },
+     "active_listings": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active Listings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seen_at",
+     "rating",
+     "rating_count",
+     "active_listings"
+    ],
+    "title": "SellerSnapshotOut"
+   },
+   "SettingsOut": {
+    "properties": {
+     "adapter_mode": {
+      "type": "string",
+      "title": "Adapter Mode"
+     },
+     "default_location": {
+      "type": "string",
+      "title": "Default Location"
+     },
+     "default_radius_miles": {
+      "type": "integer",
+      "title": "Default Radius Miles"
+     },
+     "llm_provider": {
+      "type": "string",
+      "title": "Llm Provider"
+     },
+     "llm_enabled": {
+      "type": "boolean",
+      "title": "Llm Enabled"
+     },
+     "llm_fast_model": {
+      "type": "string",
+      "title": "Llm Fast Model"
+     },
+     "llm_strong_model": {
+      "type": "string",
+      "title": "Llm Strong Model"
+     },
+     "llm_vision": {
+      "type": "boolean",
+      "title": "Llm Vision"
+     },
+     "llm_last_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Last Error"
+     },
+     "anthropic_key_set": {
+      "type": "boolean",
+      "title": "Anthropic Key Set"
+     },
+     "ebay_keys_set": {
+      "type": "boolean",
+      "title": "Ebay Keys Set"
+     },
+     "fb_profile_exists": {
+      "type": "boolean",
+      "title": "Fb Profile Exists"
+     },
+     "fb_profile_dir": {
+      "type": "string",
+      "title": "Fb Profile Dir"
+     },
+     "notify_channels": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notify Channels"
+     },
+     "scheduler_enabled": {
+      "type": "boolean",
+      "title": "Scheduler Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "adapter_mode",
+     "default_location",
+     "default_radius_miles",
+     "llm_provider",
+     "llm_enabled",
+     "llm_fast_model",
+     "llm_strong_model",
+     "llm_vision",
+     "llm_last_error",
+     "anthropic_key_set",
+     "ebay_keys_set",
+     "fb_profile_exists",
+     "fb_profile_dir",
+     "notify_channels",
+     "scheduler_enabled"
+    ],
+    "title": "SettingsOut"
    },
    "Signal": {
     "properties": {
@@ -978,6 +1901,329 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "WatchlistIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "query": {
+      "$ref": "#/components/schemas/StructuredQuery"
+     },
+     "interval_min": {
+      "type": "integer",
+      "maximum": 10080.0,
+      "minimum": 10.0,
+      "title": "Interval Min",
+      "default": 30
+     },
+     "min_trust": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Min Trust",
+      "default": 70
+     },
+     "max_price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Price"
+     },
+     "channels": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Channels"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "query"
+    ],
+    "title": "WatchlistIn"
+   },
+   "WatchlistOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "query": {
+      "$ref": "#/components/schemas/StructuredQuery"
+     },
+     "interval_min": {
+      "type": "integer",
+      "title": "Interval Min"
+     },
+     "min_trust": {
+      "type": "integer",
+      "title": "Min Trust"
+     },
+     "max_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Price"
+     },
+     "channels": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Channels"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     },
+     "last_run": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Run"
+     },
+     "last_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Error"
+     },
+     "new_matches": {
+      "type": "integer",
+      "title": "New Matches"
+     },
+     "total_matches": {
+      "type": "integer",
+      "title": "Total Matches"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "query",
+     "interval_min",
+     "min_trust",
+     "max_price",
+     "channels",
+     "enabled",
+     "last_run",
+     "last_error",
+     "new_matches",
+     "total_matches",
+     "created_at"
+    ],
+    "title": "WatchlistOut"
+   },
+   "WatchlistPatch": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "interval_min": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10080.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Min"
+     },
+     "min_trust": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Trust"
+     },
+     "max_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Price"
+     },
+     "channels": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channels"
+     },
+     "enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Enabled"
+     }
+    },
+    "type": "object",
+    "title": "WatchlistPatch"
+   },
+   "WeightRow": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "family": {
+      "type": "string",
+      "enum": [
+       "price",
+       "text",
+       "images",
+       "seller",
+       "history",
+       "item"
+      ],
+      "title": "Family"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "info",
+       "low",
+       "med",
+       "high",
+       "critical"
+      ],
+      "title": "Severity"
+     },
+     "weight": {
+      "type": "number",
+      "title": "Weight"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "family",
+     "severity",
+     "weight"
+    ],
+    "title": "WeightRow"
+   },
+   "WeightsOut": {
+    "properties": {
+     "base": {
+      "type": "number",
+      "title": "Base"
+     },
+     "critical_cap": {
+      "type": "number",
+      "title": "Critical Cap"
+     },
+     "llm_max_adjust": {
+      "type": "integer",
+      "title": "Llm Max Adjust"
+     },
+     "signals": {
+      "items": {
+       "$ref": "#/components/schemas/WeightRow"
+      },
+      "type": "array",
+      "title": "Signals"
+     }
+    },
+    "type": "object",
+    "required": [
+     "base",
+     "critical_cap",
+     "llm_max_adjust",
+     "signals"
+    ],
+    "title": "WeightsOut"
+   },
+   "WeightsUpdate": {
+    "properties": {
+     "weights": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Weights"
+     }
+    },
+    "type": "object",
+    "title": "WeightsUpdate"
    }
   }
  }

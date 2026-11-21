@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from sift.api import search
+from sift.api import detail, search, settings, watchlists
 from sift.config import get_settings
 from sift.db.session import migrate, new_session
 from sift.pipeline.images import MOCK_IMAGE_DIR, MOCK_PREFIX
@@ -31,7 +31,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Sift", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins.split(","),
                    allow_methods=["*"], allow_headers=["*"])
-app.include_router(search.router)
+for module in (search, detail, settings, watchlists):
+    app.include_router(module.router)
 if MOCK_IMAGE_DIR.is_dir():
     app.mount(MOCK_PREFIX.rstrip("/"), StaticFiles(directory=MOCK_IMAGE_DIR), name="mock-images")
 

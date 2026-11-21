@@ -18,3 +18,5 @@ next-env.d.ts
 .DS_Store
 *.db-wal
 *.db-shm
+e2e.db*
+dev-preview.db*

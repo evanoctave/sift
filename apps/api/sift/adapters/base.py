@@ -5,6 +5,7 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, Field
 
 from sift.query.schema import StructuredQuery
+from sift.risk.models import Out
 
 Platform = Literal["ebay", "offerup", "facebook", "mock"]
 
@@ -63,7 +64,7 @@ class RawListing(BaseModel):
 RawListingDetail = RawListing  # a detail fetch returns the same shape, more fully populated
 
 
-class AdapterHealth(BaseModel):
+class AdapterHealth(Out):
     platform: str
     status: Literal["ok", "degraded", "not_configured"]
     detail: str | None = None

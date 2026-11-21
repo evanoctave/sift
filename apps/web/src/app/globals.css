@@ -5,9 +5,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-trusted: var(--trusted);
+  --color-okay: var(--okay);
+  --color-caution: var(--caution);
+  --color-risk: var(--risk);
+  --color-surface: var(--surface);
+  --color-accent-ink: var(--accent-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -48,83 +54,130 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Sift tokens. Graphite ground, one chartreuse accent for interaction, and three risk colours
+   that are kept visually apart from the accent and used only for scores and warnings. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f3f4f1;
+  --surface: #ffffff;
+  --foreground: #16181b;
+  --card: #ffffff;
+  --card-foreground: #16181b;
+  --popover: #ffffff;
+  --popover-foreground: #16181b;
+  --primary: #dfff4f;
+  --primary-foreground: #16181b;
+  --accent-ink: #4c6400; /* the accent as readable text on a light ground */
+  --secondary: #e9ebe6;
+  --secondary-foreground: #16181b;
+  --muted: #e9ebe6;
+  --muted-foreground: #5a626b;
+  --accent: #e9ebe6;
+  --accent-foreground: #16181b;
+  --destructive: #c62f35;
+  --border: #d8dbd4;
+  --input: #c9cdc4;
+  --ring: #6b8a00;
+  --trusted: #0e8f67;
+  --okay: #5a626b;
+  --caution: #b46300;
+  --risk: #c62f35;
+  --chart-1: #6b8a00;
+  --chart-2: #5a626b;
+  --chart-3: #0e8f67;
+  --chart-4: #b46300;
+  --chart-5: #c62f35;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #16181b;
+  --sidebar-primary: #dfff4f;
+  --sidebar-primary-foreground: #16181b;
+  --sidebar-accent: #e9ebe6;
+  --sidebar-accent-foreground: #16181b;
+  --sidebar-border: #d8dbd4;
+  --sidebar-ring: #6b8a00;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #16181b;
+  --surface: #1d2024;
+  --foreground: #e9ebed;
+  --card: #1d2024;
+  --card-foreground: #e9ebed;
+  --popover: #22262b;
+  --popover-foreground: #e9ebed;
+  --primary: #dfff4f;
+  --primary-foreground: #16181b;
+  --accent-ink: #dfff4f;
+  --secondary: #262a2f;
+  --secondary-foreground: #e9ebed;
+  --muted: #262a2f;
+  --muted-foreground: #9aa1aa;
+  --accent: #262a2f;
+  --accent-foreground: #e9ebed;
+  --destructive: #ff5a5f;
+  --border: #2a2e34;
+  --input: #363b42;
+  --ring: #dfff4f;
+  --trusted: #34d3a0;
+  --okay: #b4bcc4;
+  --caution: #ff9f2e;
+  --risk: #ff5a5f;
+  --chart-1: #dfff4f;
+  --chart-2: #9aa1aa;
+  --chart-3: #34d3a0;
+  --chart-4: #ff9f2e;
+  --chart-5: #ff5a5f;
+  --sidebar: #1d2024;
+  --sidebar-foreground: #e9ebed;
+  --sidebar-primary: #dfff4f;
+  --sidebar-primary-foreground: #16181b;
+  --sidebar-accent: #262a2f;
+  --sidebar-accent-foreground: #e9ebed;
+  --sidebar-border: #2a2e34;
+  --sidebar-ring: #dfff4f;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
+    @apply border-border;
   }
   html {
     @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  /* One focus treatment everywhere: a 2px accent ring that is visible on both grounds. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Prices and scores: tabular mono so numbers do not jitter while cards stream in. */
+  .num {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

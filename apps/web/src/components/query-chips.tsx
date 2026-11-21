@@ -6,7 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import type { StructuredQuery } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-export const PLATFORM_LABEL: Record<string, string> = { ebay: "eBay", offerup: "OfferUp", facebook: "Facebook" };
+import { PLATFORM_LABEL } from "@/lib/format";
 const CONDITIONS = ["new", "used", "refurb", "parts"] as const;
 const PLATFORMS = ["ebay", "offerup", "facebook"];
 

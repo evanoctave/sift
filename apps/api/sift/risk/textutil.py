@@ -20,6 +20,10 @@ SYNONYMS: dict[str, str] = {
 
 def snippet(text: str, start: int, end: int, pad: int = 28) -> str:
     a, b = max(0, start - pad), min(len(text), end + pad)
+    while a > 0 and not text[a - 1].isspace():  # widen to whole words so quotes never start mid-word
+        a -= 1
+    while b < len(text) and not text[b].isspace():
+        b += 1
     return ("…" if a else "") + " ".join(text[a:b].split()) + ("…" if b < len(text) else "")
 
 

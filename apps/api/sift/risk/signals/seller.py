@@ -76,7 +76,7 @@ def seller_signals(ctx: Ctx) -> None:
                 f"member for {(age or 0) // 365} years, {score} over {count or 0:,} ratings")
     badges = [TRUST_BADGES[b.lower()] for b in seller.badges if b.lower() in TRUST_BADGES]
     if badges:
-        ctx.add("seller_verified", "Platform-verified seller", ", ".join(badges))
+        ctx.add("seller_verified", "Verified seller", ", ".join(badges))
 
 
 def _established(ctx: Ctx) -> bool:
