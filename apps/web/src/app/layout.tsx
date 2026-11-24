@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist_Mono, Instrument_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Instrument Sans for reading, Fraunces (a soft old-style serif) for headings and the wordmark, Geist Mono for numbers.
+const bodySans = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
+const display = Fraunces({ variable: "--font-display", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ const themeScript = `try{if(localStorage.getItem("sift-theme")==="light")documen
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${bodySans.variable} ${display.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

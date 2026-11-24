@@ -75,16 +75,18 @@ function SearchPage() {
 
       {!searchId ? (
         <main className="mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-2xl flex-col justify-center px-4 pb-32 sm:px-6">
-          <h1 className="mb-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">What are you hunting for?</h1>
+          <h1 className="mb-7 animate-rise text-balance text-4xl sm:text-[3.25rem] sm:leading-[1.05]">
+            What are you <em className="text-accent-ink">hunting</em> for?
+          </h1>
           <motion.div layoutId="search">{box}</motion.div>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 animate-rise text-sm leading-relaxed text-muted-foreground [animation-delay:180ms]">
             Say it the way you would to a friend: the item, your budget, how far you will drive and what you do not want. Sift searches eBay, OfferUp and Facebook
             Marketplace together and checks every listing for scam signs.
           </p>
           <ul className="mt-6 flex flex-col items-start gap-1.5">
-            {EXAMPLES.map((e) => (
-              <li key={e}>
-                <button type="button" onClick={() => start.mutate({ text: e })} className="rounded-md text-left text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            {EXAMPLES.map((e, i) => (
+              <li key={e} className="animate-rise" style={{ animationDelay: `${270 + i * 70}ms` }}>
+                <button type="button" onClick={() => start.mutate({ text: e })} className="rounded-md text-left text-sm text-muted-foreground underline-offset-4 transition-[color,translate] duration-200 hover:translate-x-1 hover:text-foreground hover:underline">
                   {e}
                 </button>
               </li>
@@ -176,7 +178,7 @@ function SearchPage() {
               <div className={view === "grid" ? "grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(228px,1fr))] sm:gap-4" : "flex flex-col gap-2.5"}>
                 <AnimatePresence initial={false}>
                   {visible.map((item) => (
-                    <motion.div key={item.listing.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: "easeOut" }}>
+                    <motion.div key={item.listing.id} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 24 }}>
                       <ListingCard item={item} view={view} onOpen={() => setOpenId(item.listing.id)} />
                     </motion.div>
                   ))}

@@ -43,10 +43,12 @@ export function AppHeader({ children }: { children?: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex min-h-14 max-w-[1400px] flex-wrap items-center gap-x-3 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 rounded-md text-[15px] font-semibold tracking-tight" aria-label="Sift home">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
-            <rect x="1" y="1" width="18" height="18" rx="5" fill="var(--primary)" />
-            <path d="M5 6.5h10M6.5 10h7M8.5 13.5h3" stroke="var(--primary-foreground)" strokeWidth="1.75" strokeLinecap="round" />
+        <Link href="/" className="group flex items-center gap-2 rounded-md font-heading text-[21px] font-medium leading-none tracking-tight" aria-label="Sift home">
+          {/* A sieve with one find dropping through; the same drawing is src/app/icon.svg. */}
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden className="transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="var(--primary)" />
+            <path d="M5.5 7h13M7.5 10.75h9M9.5 14.5h5" stroke="var(--primary-foreground)" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M12 16.9l1.9 1.9-1.9 1.9-1.9-1.9z" fill="var(--primary-foreground)" className="animate-drop [animation-delay:150ms]" />
           </svg>
           Sift
         </Link>
@@ -70,7 +72,7 @@ export function AppHeader({ children }: { children?: React.ReactNode }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Switch between dark and light theme"
-            className="ml-1 grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="ml-1 grid size-8 place-items-center rounded-md text-muted-foreground transition-[color,background-color,transform] duration-300 hover:rotate-45 hover:bg-muted hover:text-foreground active:scale-90"
           >
             <Sun className="hidden size-4 dark:block" />
             <Moon className="size-4 dark:hidden" />

@@ -29,7 +29,7 @@ function Photo({ item, className }: { item: Item; className?: string }) {
     <div className={cn("relative overflow-hidden bg-muted", className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- remote marketplace CDNs, sizes unknown
-        <img src={imageUrl(src)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+        <img src={imageUrl(src)} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
       ) : (
         <div className="grid size-full place-items-center text-muted-foreground">
           <ImageOff className="size-6" aria-hidden />
@@ -79,7 +79,7 @@ export function ListingCard({ item, view, onOpen }: { item: Item; view: "grid" |
   const l = item.listing;
   const chips = topSignals(item);
   const label = `${l.title}, ${money(l.price)}${item.risk ? `, trust ${item.risk.trust_score}` : ""}. Open details`;
-  const shell = "group relative w-full rounded-xl border border-border bg-card text-left transition-colors hover:border-foreground/25";
+  const shell = "group relative w-full rounded-xl border border-border bg-card text-left transition-[translate,scale,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-foreground/25 hover:shadow-xl hover:shadow-black/15 active:scale-[0.985]";
 
   if (view === "list") {
     return (

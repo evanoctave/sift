@@ -132,7 +132,7 @@ export default function WatchlistsPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-6">
+      <main className="mx-auto max-w-3xl animate-rise px-4 pb-24 pt-8 sm:px-6">
         <h1 className="text-2xl font-semibold tracking-tight">Watchlists</h1>
         <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
           Saved searches that re-run on a schedule. You are only told about listings that are new, at or above your trust floor and within your price.

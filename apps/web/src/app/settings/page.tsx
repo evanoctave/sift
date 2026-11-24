@@ -123,7 +123,7 @@ export default function SettingsPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-5xl space-y-5 px-4 pb-24 pt-8 sm:px-6">
+      <main className="mx-auto max-w-5xl animate-rise space-y-5 px-4 pb-24 pt-8 sm:px-6">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
