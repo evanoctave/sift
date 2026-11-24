@@ -9,7 +9,7 @@ arrive, checks that each listing is actually the thing you asked for, and gives 
 explainable **Trust Score** from 0 to 100 with the evidence behind it. Saved searches re-run on a
 schedule and tell you only about new, trustworthy matches.
 
-It is a personal, low-volume tool. It runs on your own machine or home server.
+Low-volume tool, took about 2 days to make
 
 ![Results](docs/screenshots/results-desktop.png)
 
@@ -24,10 +24,10 @@ You need Python 3.12, [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm.
 ```bash
 make install        # Python deps, the Playwright browser, web deps
 cp .env.example .env
-make dev            # API on http://localhost:8000, web on http://localhost:3000
+make dev            # API -> http://localhost:8000, web -> http://localhost:3000
 ```
 
-No `make` (Windows)? Run the two commands it wraps, each in its own terminal:
+run this if u dont have 'make' (Windows):
 
 ```bash
 cd apps/api && uv sync && uv run playwright install chromium && uv run uvicorn sift.main:app --reload --port 8000
