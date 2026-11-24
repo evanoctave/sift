@@ -11,7 +11,7 @@ Personal multi-marketplace deal finder and scam screener. This file is the worki
 
 ## Commands
 There is no `make` on this Windows machine: run the recipe lines from the `Makefile` directly.
-- API: `cd apps/api && uv run uvicorn sift.main:app --reload --port 8000`
+- API: `cd apps/api && uv run uvicorn sift.main:app --port 8000` (no `--reload` on Windows with live adapters, see below)
 - Web: `cd apps/web && pnpm dev`
 - Checks (API): `uv run pytest -q && uv run ruff check . && uv run mypy sift`
 - Checks (web): `pnpm lint && pnpm typecheck && pnpm test && pnpm e2e`
@@ -46,4 +46,6 @@ There is no `make` on this Windows machine: run the recipe lines from the `Makef
   platform from a non-new account counts as cross-posting, not theft (`Ctx.likely_cross_post`).
 - Price signals only fire when the match score is at least 60; listings under 20% match are hidden.
 - Watchlists: first run records a baseline without notifying; scheduled runs skip the LLM unless `WATCHLIST_LLM=true`.
+- On Windows, `uvicorn --reload` switches to the selector event loop, which cannot spawn subprocesses, so
+  Playwright fails with "could not start the browser (NotImplementedError)". Run the API without `--reload`.
 - On this Windows box Python's default file encoding is cp1252: always pass `encoding="utf-8"`.

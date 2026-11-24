@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Copy, ExternalLink, Sparkles } from "lucide-react";
+import { Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { PlatformBadge } from "@/components/listing-card";
 import { MarketChart } from "@/components/market-chart";
@@ -173,8 +173,8 @@ function SellerPanel({ detail }: { detail: Detail }) {
         ))}
       </dl>
       <div>
-        <h4 className="mb-1.5 text-xs text-muted-foreground">What we have recorded about this seller, first seen {ago(d.first_seen)}</h4>
-        {snaps.length > 1 ? (
+        <h4 className="mb-1.5 text-xs text-muted-foreground">First seen {ago(d.first_seen)}</h4>
+        {snaps.length > 1 && (
           <table className="w-full text-left text-[13px]">
             <thead className="text-xs text-muted-foreground">
               <tr>
@@ -195,8 +195,6 @@ function SellerPanel({ detail }: { detail: Detail }) {
               ))}
             </tbody>
           </table>
-        ) : (
-          <p className="text-[13px] text-muted-foreground">One scan so far. Changes will show here as this seller is seen again.</p>
         )}
       </div>
       {d.listings.length > 1 && (
@@ -273,7 +271,6 @@ export function ListingDrawer({ item, searchId, market, onClose }: { item: Item 
               )}
               {risk?.llm_summary && (
                 <div className="mt-3 flex gap-2.5 rounded-lg bg-muted/60 px-3 py-2.5 text-[13px] leading-relaxed text-foreground/90">
-                  <Sparkles className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <p>
                     {risk.llm_summary}
                     {risk.llm_adjustment !== 0 && (
