@@ -12,6 +12,8 @@ RUN pnpm build
 FROM node:24-alpine
 RUN corepack enable pnpm
 WORKDIR /app
-COPY --from=build /app ./
+COPY --from=build --chown=node:node /app ./
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+USER node
 EXPOSE 3000
-CMD ["pnpm", "start"]
+CMD ["node_modules/.bin/next", "start"]

@@ -39,8 +39,9 @@ with planted scams (stolen photos reused by another seller, Zelle-only text, a 4
 a $350 "sealed" 3090, copy-pasted descriptions, a delete-and-repost with a price drop, a ratings jump).
 Search `rtx 3090`, `macbook pro m3`, or `ps5` to see every signal fire without any credentials.
 
-Docker: `docker compose up --build` (add `--profile pg` for Postgres). The compose file and Dockerfiles
-were written but **not run** on the machine this was built on; treat them as untested.
+Docker: `docker compose up --build` (add `--profile pg` for Postgres). Both images are built in CI.
+Ports are bound to `127.0.0.1`: the API has no auth and drives your logged-in browser profiles, so reach it
+remotely only through something that authenticates (Tailscale, Cloudflare Access, Caddy `basic_auth`).
 
 ## Going live
 
@@ -113,7 +114,7 @@ platforms by their photos and text only, never by who posted them.
 | Facebook | Parser built and tested on real captured pages. A logged-in run needs your `make fb-login`, so that path is **untested live** |
 | Anthropic LLM | Verified live (query parsing and listing review) |
 | ntfy / Discord / email | Payloads tested with scripted transports; no real message has been sent |
-| Docker, Makefile | Written, not run (neither tool was installed on the build machine) |
+| Docker | Both images build in CI (`docker` job); compose not run end to end |
 
 ## Known limits
 
