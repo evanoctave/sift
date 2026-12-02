@@ -5,7 +5,14 @@ services:
   api:
     build: apps/api
     env_file: .env
-    ports: ["8000:8000"]
+    # Localhost only: the API has no auth and drives your logged-in browser profiles.
+    # Put a proxy with auth (Tailscale, Cloudflare Access, Caddy basic_auth) in front to reach it remotely.
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     volumes:
       - sift-data:/data
       - fb-profile:/root/.sift
@@ -15,7 +22,7 @@ services:
       context: apps/web
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     depends_on: [api]
     restart: unless-stopped
   db:
